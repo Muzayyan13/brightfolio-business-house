@@ -3,7 +3,7 @@ import { Menu, X } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { navLinks } from "@/lib/site-content";
-import { buildWhatsAppUrl } from "@/lib/site-config";
+import { buildWhatsAppUrl, siteConfig } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
 import { Logo } from "./brand";
 
@@ -37,7 +37,7 @@ export function SiteHeader() {
       )}
     >
       <div className="container-site flex h-[4.5rem] items-center justify-between gap-4">
-        <a href="#home" aria-label="Sign Craft home" onClick={() => setOpen(false)}>
+        <a href="#home" aria-label={`${siteConfig.companyName} home`} onClick={() => setOpen(false)}>
           <Logo />
         </a>
 

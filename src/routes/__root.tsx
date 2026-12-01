@@ -81,17 +81,17 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Sign Craft" },
+      { title: "Sign Craft Studio" },
       {
         name: "description",
-        content: "Creative design, technical drawings and digital solutions by Sign Craft.",
+        content: "Creative design, technical drawings and digital solutions by Sign Craft Studio.",
       },
-      { name: "author", content: "Sign Craft" },
+      { name: "author", content: "Sign Craft Studio" },
       { name: "theme-color", content: "#221f1c" },
-      { property: "og:title", content: "Sign Craft" },
+      { property: "og:title", content: "Sign Craft Studio" },
       {
         property: "og:description",
-        content: "Creative design, technical drawings and digital solutions by Sign Craft.",
+        content: "Creative design, technical drawings and digital solutions by Sign Craft Studio.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

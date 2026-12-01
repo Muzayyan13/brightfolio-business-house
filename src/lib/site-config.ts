@@ -3,7 +3,7 @@
  * email and social links everywhere on the site.
  */
 export const siteConfig = {
-  companyName: "Sign Craft",
+  companyName: "Sign Craft Studio",
   tagline: "Design, technical drawings and digital solutions",
   intro:
     "Integrated creative, technical and digital solutions — from concept visualization to production-ready drawings.",
