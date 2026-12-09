@@ -12,6 +12,7 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { siteConfig } from "../lib/site-config";
 
 function NotFoundComponent() {
   return (
@@ -75,23 +76,22 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
-    // Replace these placeholders with the app's name and description when first building the app.
     // Each content route, / included, must still set its own head(). Never add og:image or
     // twitter:image here: every page without its own would inherit the root's preview image.
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Sign Craft Studio" },
+      { title: siteConfig.companyName },
       {
         name: "description",
-        content: "Creative design, technical drawings and digital solutions by Sign Craft Studio.",
+        content: `Creative design, technical drawings and digital solutions by ${siteConfig.companyName}.`,
       },
-      { name: "author", content: "Sign Craft Studio" },
+      { name: "author", content: siteConfig.companyName },
       { name: "theme-color", content: "#221f1c" },
-      { property: "og:title", content: "Sign Craft Studio" },
+      { property: "og:title", content: siteConfig.companyName },
       {
         property: "og:description",
-        content: "Creative design, technical drawings and digital solutions by Sign Craft Studio.",
+        content: `Creative design, technical drawings and digital solutions by ${siteConfig.companyName}.`,
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
