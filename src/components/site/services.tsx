@@ -37,9 +37,6 @@ function ServiceCard({ service, onOpen }: { service: Service; onOpen: () => void
           height={912}
           className="size-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
         />
-        <span className="label-tech absolute left-0 top-0 bg-ink px-3 py-2 text-gold">
-          {service.number}
-        </span>
       </div>
 
       <div className="flex flex-1 flex-col p-6 sm:p-7">

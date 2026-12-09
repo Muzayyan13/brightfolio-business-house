@@ -24,10 +24,7 @@ export function WhyChooseUs() {
             return (
               <li key={item.title} className="border-b border-r border-border bg-background">
                 <Reveal delay={(index % 3) * 80} className="h-full p-7 sm:p-9">
-                  <div className="flex items-center justify-between">
-                    <Icon className="size-8 text-gold-deep" strokeWidth={1.25} aria-hidden="true" />
-                    <span className="label-tech text-muted-foreground">0{index + 1}</span>
-                  </div>
+                  <Icon className="size-8 text-gold-deep" strokeWidth={1.25} aria-hidden="true" />
                   <h3 className="mt-8 font-display text-[1.7rem] leading-tight">{item.title}</h3>
                   <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{item.text}</p>
                 </Reveal>

@@ -85,14 +85,13 @@ export function SiteHeader() {
         <div className="min-h-0">
           <nav aria-label="Mobile" className="container-site pb-8 pt-2">
             <ul>
-              {navLinks.map((link, index) => (
+              {navLinks.map((link) => (
                 <li key={link.href} className="border-b border-ink-foreground/10">
                   <a
                     href={link.href}
                     onClick={() => setOpen(false)}
-                    className="flex items-baseline gap-4 py-4 font-display text-3xl"
+                    className="block py-3 text-base font-medium text-ink-foreground/90 transition-colors hover:text-gold"
                   >
-                    <span className="label-tech text-gold">0{index + 1}</span>
                     {link.label}
                   </a>
                 </li>

@@ -3,11 +3,11 @@
  * email and social links everywhere on the site.
  */
 export const siteConfig = {
-  companyName: "Sign Craft Studio",
+  companyName: "Skalaup",
   tagline: "Design, technical drawings and digital solutions",
   intro:
     "Integrated creative, technical and digital solutions — from concept visualization to production-ready drawings.",
-  email: "signcraft53@gmail.com",
+  email: "hello@skalaup.com",
   emailSubject: "Project Enquiry",
   /** The first number is the one every WhatsApp button opens. */
   whatsappNumbers: [
