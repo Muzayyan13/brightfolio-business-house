@@ -9,7 +9,7 @@ export function Hero() {
   return (
     <section
       id="home"
-      className="relative isolate flex min-h-svh flex-col justify-end overflow-hidden bg-ink text-ink-foreground"
+      className="relative isolate flex min-h-[min(900px,92svh)] flex-col justify-end overflow-hidden bg-ink text-ink-foreground"
     >
       <img
         src={heroImage}
@@ -24,7 +24,7 @@ export function Hero() {
         className="absolute inset-0 -z-10 bg-linear-to-t from-ink via-ink/70 to-ink/40 lg:bg-linear-to-r lg:from-ink lg:via-ink/75 lg:to-transparent"
       />
 
-      <div className="container-site pb-10 pt-32 sm:pb-14 lg:pb-20">
+      <div className="container-site pb-24 pt-32 sm:pb-14 lg:pb-20">
         <p className="label-tech flex items-center gap-3 text-gold">
           <span className="h-px w-10 bg-current" aria-hidden="true" />
           Design · Technical Drawings · Digital

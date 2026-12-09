@@ -34,6 +34,9 @@ export function Portfolio() {
           title="Selected Projects"
           subtitle="A showcase of creativity, design thinking and technical expertise."
         />
+        <p className="mt-5 text-sm text-muted-foreground">
+          Illustrative concepts — placeholder visuals, not completed client projects.
+        </p>
 
         <div
           role="group"

@@ -18,6 +18,11 @@ import graphic1 from "@/assets/service-graphic-design.jpg";
 import graphic2 from "@/assets/portfolio-graphic-design-2.jpg";
 import web1 from "@/assets/service-website-development.jpg";
 import web2 from "@/assets/portfolio-website-development-2.jpg";
+import exhibition3 from "@/assets/portfolio-exhibition-3.jpg";
+import signage3 from "@/assets/portfolio-signage-3.jpg";
+import joinery3 from "@/assets/portfolio-joinery-3.jpg";
+import merch3 from "@/assets/portfolio-visual-merchandising-3.jpg";
+import furniture3 from "@/assets/portfolio-furniture-3.jpg";
 import processConcept from "@/assets/process-concept-3d.jpg";
 import processTechnical from "@/assets/process-technical-drawing.jpg";
 import processProduction from "@/assets/process-production-drawing.jpg";
@@ -213,6 +218,11 @@ export const portfolioItems: PortfolioItem[] = [
   { id: "p12", title: "Lounge Chair and Side Table", category: "Custom Furniture", image: furniture1, alt: "Walnut lounge chair with a side table" },
   { id: "p13", title: "Brand Print Collateral", category: "Graphic Design", image: graphic1, alt: "Printed brand graphics laid out on a desk" },
   { id: "p14", title: "Landing Page Layout", category: "Website Development", image: web1, alt: "Laptop and phone showing a landing page layout" },
+  { id: "p15", title: "Convention Hall Stand Concept", category: "Exhibition", image: exhibition3, alt: "Exhibition booth with a timber reception counter in a convention hall" },
+  { id: "p16", title: "Shopfront Sign Concept", category: "Signage", image: signage3, alt: "Charcoal shopfront with halo-lit brass signage at early evening" },
+  { id: "p17", title: "Walnut Reception Concept", category: "Joinery", image: joinery3, alt: "Walnut reception desk and fitted wall joinery in natural daylight" },
+  { id: "p18", title: "Boutique Display Concept", category: "Visual Merchandising", image: merch3, alt: "Boutique shelving and product display under warm track lighting" },
+  { id: "p19", title: "Slatted Sideboard Concept", category: "Custom Furniture", image: furniture3, alt: "Oak sideboard with slatted doors and slim steel legs" },
 ];
 
 export const whyChooseUs = [

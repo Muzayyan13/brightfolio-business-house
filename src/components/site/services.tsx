@@ -101,8 +101,8 @@ export function Services() {
             <li
               key={service.id}
               className={cn(
-                index < 3 ? "lg:col-span-4" : "lg:col-span-3",
-                index === services.length - 1 && "md:col-span-2 lg:col-span-3",
+                "lg:col-span-4",
+                index === services.length - 1 && "md:col-span-2 lg:col-span-4",
               )}
             >
               <Reveal delay={(index % 3) * 80} className="h-full">
