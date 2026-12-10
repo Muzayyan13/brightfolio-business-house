@@ -12,6 +12,7 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { homeSeo } from "../lib/seo";
 import { siteConfig } from "../lib/site-config";
 
 function NotFoundComponent() {
@@ -87,7 +88,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         content: `Creative design, technical drawings and digital solutions by ${siteConfig.companyName}.`,
       },
       { name: "author", content: siteConfig.companyName },
+      { name: "robots", content: "index, follow, max-image-preview:large, max-snippet:-1" },
+      { name: "keywords", content: homeSeo.keywords },
       { name: "theme-color", content: "#221f1c" },
+      { property: "og:site_name", content: siteConfig.companyName },
+      { property: "og:locale", content: "en_US" },
       { property: "og:title", content: siteConfig.companyName },
       {
         property: "og:description",

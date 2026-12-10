@@ -4,6 +4,7 @@
  */
 export const siteConfig = {
   companyName: "Skalaup",
+  siteUrl: "https://skalaup.com",
   tagline: "Design, technical drawings and digital solutions",
   intro:
     "Integrated creative, technical and digital solutions — from concept visualization to production-ready drawings.",
