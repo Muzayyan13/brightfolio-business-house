@@ -18,7 +18,7 @@ export function SiteFooter() {
     <footer className="border-t border-ink-foreground/10 bg-ink text-ink-foreground">
       <div className="container-site grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8 lg:py-20">
         <div className="lg:col-span-4">
-          <Logo />
+          <Logo className="h-16 sm:h-20" />
           <p className="mt-5 max-w-xs text-sm leading-relaxed text-ink-muted">{siteConfig.intro}</p>
         </div>
 
