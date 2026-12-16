@@ -1,4 +1,4 @@
-import { Facebook, Instagram, Linkedin, type LucideIcon } from "lucide-react";
+import { Facebook, Instagram, Linkedin, Youtube, type LucideIcon } from "lucide-react";
 
 import { navLinks, services } from "@/lib/site-content";
 import { buildMailtoUrl, buildWhatsAppUrl, siteConfig } from "@/lib/site-config";
@@ -8,6 +8,7 @@ const socialIcons: Record<string, LucideIcon> = {
   Instagram,
   Facebook,
   LinkedIn: Linkedin,
+  YouTube: Youtube,
 };
 
 const linkClass = "inline-flex min-h-9 items-center text-sm text-ink-muted transition-colors hover:text-gold";

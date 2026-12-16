@@ -30,6 +30,8 @@ export const homeSeo = {
     "Skalaup delivers website development, graphic design, exhibition design, signage, joinery, visual merchandising, custom furniture & technical 3D drawings.",
   keywords: serviceKeywords.join(", "),
   canonicalUrl: `${siteConfig.siteUrl}/`,
+  ogImageUrl: `${siteConfig.siteUrl}/og-image.jpg`,
+  ogImageAlt: `${siteConfig.companyName} — Exhibition, Signage & Creative Design`,
 } as const;
 
 /** Schema.org JSON-LD graph for search engines, derived from siteConfig and services. */

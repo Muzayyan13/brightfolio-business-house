@@ -18,9 +18,10 @@ export const siteConfig = {
   defaultWhatsAppMessage: "Hello, I would like to discuss a project.",
   /** Leave a link empty until the real profile exists; the icon then shows as inactive. */
   social: [
-    { name: "Instagram", url: "" },
-    { name: "Facebook", url: "" },
-    { name: "LinkedIn", url: "" },
+    { name: "LinkedIn", url: "https://www.linkedin.com/company/skalaup-web-design-services/" },
+    { name: "Instagram", url: "https://www.instagram.com/skalaup/" },
+    { name: "Facebook", url: "https://www.facebook.com/people/Skala-Up/61597608803768/" },
+    { name: "YouTube", url: "https://www.youtube.com/channel/UCVV7PW-fhXLkQFJbMHI2GNw" },
   ],
 } as const;
 

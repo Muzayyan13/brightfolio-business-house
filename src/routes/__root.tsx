@@ -8,10 +8,9 @@ import {
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
-import { reportLovableError } from "../lib/lovable-error-reporting";
 import { homeSeo } from "../lib/seo";
 import { siteConfig } from "../lib/site-config";
 
@@ -40,9 +39,6 @@ function NotFoundComponent() {
 function ErrorComponent({ error, reset }: ErrorComponentProps) {
   console.error(error);
   const router = useRouter();
-  useEffect(() => {
-    reportLovableError(error, { boundary: "tanstack_root_error_component" });
-  }, [error]);
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
@@ -91,6 +87,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "robots", content: "index, follow, max-image-preview:large, max-snippet:-1" },
       { name: "keywords", content: homeSeo.keywords },
       { name: "theme-color", content: "#221f1c" },
+      { name: "google-site-verification", content: "lL47M8kMgI-g88faqqNRbr4W4m5eKx8wvUtmQYY0giQ" },
+      { name: "msvalidate.01", content: "D1A4AC4A48D6CF20F001F2CF9B547ECB" },
       { property: "og:site_name", content: siteConfig.companyName },
       { property: "og:locale", content: "en_US" },
       { property: "og:title", content: siteConfig.companyName },

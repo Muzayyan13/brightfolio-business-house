@@ -1,3 +1,4 @@
+import skalaupLogo from "@/assets/skalaup-logo.png";
 import { siteConfig } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
 
@@ -13,12 +14,11 @@ export function LogoMark({ className }: { className?: string }) {
 
 export function Logo({ className }: { className?: string }) {
   return (
-    <span className={cn("inline-flex items-center gap-3", className)}>
-      <LogoMark />
-      <span className="font-display text-2xl leading-none tracking-tight">
-        {siteConfig.companyName}
-      </span>
-    </span>
+    <img
+      src={skalaupLogo}
+      alt={`${siteConfig.companyName} — Web & Design Services`}
+      className={cn("h-10 w-auto object-contain sm:h-11", className)}
+    />
   );
 }
 

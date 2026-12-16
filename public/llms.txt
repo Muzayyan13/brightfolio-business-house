@@ -1,0 +1,38 @@
+# Skalaup
+
+> Integrated creative, technical and digital solutions — from concept visualization to production-ready drawings.
+
+Website: https://skalaup.com/
+Sitemap: https://skalaup.com/sitemap.xml
+
+## About
+Skalaup delivers exhibition design, signage, joinery, visual merchandising, custom furniture, graphic design, and website development. Serving clients across the United Arab Emirates (UAE) and India.
+
+## Services
+1. **Exhibition Design** — Creative exhibition space design solutions that transform concepts into engaging and functional environments.
+   - Deliverables: Concept 3D Drawing, Technical Drawing for Client Approval, Production Drawing for Fabrication
+2. **Signage Design** — Professional signage design solutions that improve brand identity, visibility and communication.
+   - Deliverables: Concept 3D Drawing, Technical Drawing for Client Approval, Production Drawing for Fabrication
+3. **Joinery Design** — Functional and aesthetically appealing joinery solutions with accurate technical detailing.
+   - Deliverables: Concept 3D Drawing, Technical Drawing for Client Approval, Production Drawing for Fabrication
+4. **Visual Merchandising** — Creative retail presentation and display solutions designed to improve customer experience and brand visibility.
+   - Deliverables: Concept 3D Drawing, Technical Drawing for Client Approval, Production Drawing for Fabrication
+5. **Custom Furniture** — Custom-designed furniture solutions tailored to individual requirements, functionality and aesthetics.
+   - Deliverables: Concept 3D Drawing, Technical Drawing for Client Approval, Production Drawing for Fabrication
+6. **Graphic Design** — Creative digital design solutions that help businesses communicate effectively and improve brand visibility.
+   - Deliverables: Social Media Advertisement Posters, Promotional Graphics, Social Media Advertisement Videos, Brand Visibility Creatives
+7. **Website Development** — Modern, responsive and professional websites designed to strengthen your business's digital presence.
+   - Deliverables: Business Website Development, Responsive Website Design, Static Website Development, Landing Page Development, Website Maintenance and Updates
+
+## Key Sections
+- Home: https://skalaup.com/#home
+- About: https://skalaup.com/#about
+- Services: https://skalaup.com/#services
+- Our Process: https://skalaup.com/#process
+- Portfolio: https://skalaup.com/#portfolio
+- Contact: https://skalaup.com/#contact
+
+## Contact
+- Email: hello@skalaup.com
+- WhatsApp (UAE): +971 52 759 4102
+- WhatsApp (India): +91 88791 31738

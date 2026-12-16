@@ -1,22 +1,91 @@
-// @lovable.dev/vite-tanstack-config already includes the following — do NOT add them manually
-// or the app will break with duplicate plugins:
-//   - TanStack devtools (dev-only, first), tanstackStart, viteReact, tailwindcss, tsConfigPaths,
-//     nitro (build-only using cloudflare as a default target), VITE_* env injection, @ path alias,
-//     React/TanStack dedupe, error logger plugins, and sandbox detection (port/host/strictPort).
-// Never set ssr.external or resolve.external: the Worker has no runtime module resolution, so
-// the build fails. Never add compression (compressPublicAssets, vite-plugin-compression):
-// hosting already compresses at the edge.
-// You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
-import { defineConfig } from "@lovable.dev/vite-tanstack-config";
+import { existsSync } from "node:fs";
+import { mkdir, rm, writeFile } from "node:fs/promises";
+import { dirname, resolve } from "node:path";
+import { tanstackStart } from "@tanstack/react-start/plugin/vite";
+import tailwindcss from "@tailwindcss/vite";
+import viteReact from "@vitejs/plugin-react";
+import { nitro } from "nitro/vite";
+import { defineConfig, type Plugin } from "vite";
 
-export default defineConfig({
-  tanstackStart: {
-    // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
-    // nitro/vite builds from this
-    server: { entry: "server" },
-    prerender: {
-      enabled: true,
-      crawlLinks: false,
+/**
+ * Bridges Nitro's `.output/server/index.mjs` to `dist/server/server.js`
+ * so TanStack Start's prerender step can import the built server handler.
+ */
+function prerenderServerShim(): Plugin[] {
+  let shimPath: string | undefined;
+  let root = process.cwd();
+
+  return [
+    {
+      name: "prerender-server-shim",
+      apply: "build",
+      configResolved(config) {
+        root = config.root;
+      },
+      buildApp: {
+        order: "post",
+        async handler() {
+          const nitroEntry = resolve(root, ".output/server/index.mjs");
+          if (!existsSync(nitroEntry)) return;
+          const target = resolve(root, "dist/server/server.js");
+          await mkdir(dirname(target), { recursive: true });
+          await writeFile(
+            target,
+            [
+              'import server from "../../.output/server/index.mjs";',
+              "const ctx = { waitUntil() {}, passThroughOnException() {}, props: {} };",
+              "export default {",
+              "  fetch(request) {",
+              '    Object.defineProperty(request, "ip", { value: undefined, writable: true, configurable: true });',
+              "    return server.fetch(request, {}, ctx);",
+              "  },",
+              "};",
+              "",
+            ].join("\n"),
+          );
+          shimPath = target;
+        },
+      },
     },
+    {
+      name: "prerender-server-shim-cleanup",
+      apply: "build",
+      enforce: "post",
+      buildApp: {
+        order: "post",
+        async handler() {
+          if (!shimPath) return;
+          await rm(shimPath, { force: true });
+          shimPath = undefined;
+        },
+      },
+    },
+  ];
+}
+
+export default defineConfig(({ command }) => ({
+  resolve: {
+    tsconfigPaths: true,
+    dedupe: [
+      "react",
+      "react-dom",
+      "@tanstack/react-router",
+      "@tanstack/react-start",
+      "@tanstack/router-core",
+    ],
   },
-});
+  plugins: [
+    tailwindcss(),
+    tanstackStart({
+      server: { entry: "server" },
+      prerender: {
+        enabled: true,
+        crawlLinks: false,
+      },
+    }),
+    ...(command === "build"
+      ? [nitro({ preset: "cloudflare-module" }), ...prerenderServerShim()]
+      : []),
+    viteReact(),
+  ],
+}));
