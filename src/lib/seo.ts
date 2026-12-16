@@ -25,7 +25,7 @@ const serviceKeywords = [
 ];
 
 export const homeSeo = {
-  title: `${siteConfig.companyName} — Website Development, Exhibition, Signage & Creative Design`,
+  title: siteConfig.companyName,
   description:
     "Skalaup delivers website development, graphic design, exhibition design, signage, joinery, visual merchandising, custom furniture & technical 3D drawings.",
   keywords: serviceKeywords.join(", "),
