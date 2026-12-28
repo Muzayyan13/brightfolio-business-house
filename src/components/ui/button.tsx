@@ -29,8 +29,8 @@ const buttonVariants = cva(
         sm: "h-8 rounded-md px-3 text-xs",
         lg: "h-10 rounded-md px-8",
         icon: "h-9 w-9",
-        cta: "h-12 px-6 text-[0.8rem] font-semibold uppercase tracking-[0.14em] [&_svg]:size-[1.1rem]",
-        xl: "h-14 px-8 text-sm font-semibold uppercase tracking-[0.14em] [&_svg]:size-5",
+        cta: "h-12 px-6 text-[0.8rem] font-semibold tracking-[0.02em] [&_svg]:size-[1.1rem]",
+        xl: "h-12 px-6 sm:h-14 sm:px-8 text-sm font-semibold tracking-[0.02em] [&_svg]:size-5",
       },
     },
     defaultVariants: {
