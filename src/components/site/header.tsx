@@ -30,14 +30,14 @@ export function SiteHeader() {
   return (
     <header
       className={cn(
-        "fixed inset-x-0 top-0 z-40 text-ink-foreground transition-colors duration-300",
+        "fixed inset-x-0 top-0 z-40 text-foreground transition-colors duration-300",
         scrolled || open
-          ? "border-b border-ink-foreground/10 bg-ink/95 shadow-lg backdrop-blur-md"
-          : "border-b border-ink-foreground/10 bg-ink",
+          ? "border-b border-border bg-background/95 shadow-sm backdrop-blur-md"
+          : "border-b border-border bg-background",
       )}
     >
       <div className="container-site flex h-[4.5rem] sm:h-20 items-center justify-between gap-4">
-        <a href="#home" aria-label={`${siteConfig.companyName} home`} onClick={() => setOpen(false)}>
+        <a href="#home" className="rounded-lg bg-ink px-2 py-1" aria-label={`${siteConfig.companyName} home`} onClick={() => setOpen(false)}>
           <Logo />
         </a>
 
@@ -47,7 +47,7 @@ export function SiteHeader() {
               <li key={link.href}>
                 <a
                   href={link.href}
-                  className="relative py-2 text-sm font-medium text-ink-foreground/80 transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-px after:origin-left after:scale-x-0 after:bg-gold after:transition-transform hover:text-ink-foreground hover:after:scale-x-100"
+                  className="relative py-2 text-sm font-medium text-muted-foreground transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-px after:origin-left after:scale-x-0 after:bg-primary after:transition-transform hover:text-foreground hover:after:scale-x-100"
                 >
                   {link.label}
                 </a>
@@ -78,7 +78,7 @@ export function SiteHeader() {
       <div
         id="mobile-menu"
         className={cn(
-          "grid overflow-hidden bg-ink transition-[grid-template-rows] duration-300 ease-out lg:hidden",
+          "grid overflow-hidden bg-background transition-[grid-template-rows] duration-300 ease-out lg:hidden",
           open ? "grid-rows-[1fr]" : "invisible grid-rows-[0fr]",
         )}
       >
@@ -86,11 +86,11 @@ export function SiteHeader() {
           <nav aria-label="Mobile" className="container-site max-h-[calc(100dvh-5rem)] overflow-y-auto pb-8 pt-2">
             <ul>
               {navLinks.map((link) => (
-                <li key={link.href} className="border-b border-ink-foreground/10">
+                <li key={link.href} className="border-b border-border">
                   <a
                     href={link.href}
                     onClick={() => setOpen(false)}
-                    className="block py-3 text-base font-medium text-ink-foreground/90 transition-colors hover:text-gold"
+                    className="block py-3 text-base font-medium text-foreground transition-colors hover:text-primary"
                   >
                     {link.label}
                   </a>
