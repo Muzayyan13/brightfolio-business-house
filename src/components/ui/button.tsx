@@ -16,7 +16,7 @@ const buttonVariants = cva(
         secondary: "bg-secondary text-secondary-foreground shadow-sm hover:bg-secondary/80",
         ghost: "hover:bg-accent hover:text-accent-foreground",
         link: "text-primary underline-offset-4 hover:underline",
-        gold: "bg-gold text-accent-foreground hover:bg-gold/85 focus-visible:ring-2",
+        gold: "bg-primary text-primary-foreground hover:bg-primary/90 focus-visible:ring-2",
         ink: "bg-ink text-ink-foreground hover:bg-ink/85 focus-visible:ring-2",
         whatsapp: "bg-whatsapp-deep text-ink-foreground hover:bg-whatsapp-deep/85 focus-visible:ring-2",
         outlineLight:
