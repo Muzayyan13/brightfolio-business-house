@@ -32,17 +32,17 @@ export function SiteHeader() {
       className={cn(
         "fixed inset-x-0 top-0 z-40 text-ink-foreground transition-colors duration-300",
         scrolled || open
-          ? "border-b border-ink-foreground/10 bg-ink/95 backdrop-blur-md"
-          : "border-b border-transparent bg-transparent",
+          ? "border-b border-ink-foreground/10 bg-ink/95 shadow-lg backdrop-blur-md"
+          : "border-b border-ink-foreground/10 bg-ink",
       )}
     >
-      <div className="container-site flex h-[4.5rem] items-center justify-between gap-4">
+      <div className="container-site flex h-[4.5rem] sm:h-20 items-center justify-between gap-4">
         <a href="#home" aria-label={`${siteConfig.companyName} home`} onClick={() => setOpen(false)}>
           <Logo />
         </a>
 
         <nav aria-label="Main" className="hidden lg:block">
-          <ul className="flex items-center gap-8">
+          <ul className="flex items-center gap-6 xl:gap-8">
             {navLinks.map((link) => (
               <li key={link.href}>
                 <a
@@ -83,7 +83,7 @@ export function SiteHeader() {
         )}
       >
         <div className="min-h-0">
-          <nav aria-label="Mobile" className="container-site pb-8 pt-2">
+          <nav aria-label="Mobile" className="container-site max-h-[calc(100dvh-5rem)] overflow-y-auto pb-8 pt-2">
             <ul>
               {navLinks.map((link) => (
                 <li key={link.href} className="border-b border-ink-foreground/10">
