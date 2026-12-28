@@ -81,9 +81,9 @@ export function Portfolio() {
                   />
                   <span
                     aria-hidden="true"
-                    className="absolute inset-0 bg-linear-to-t from-ink/90 via-ink/20 to-transparent opacity-90 transition-opacity duration-300 lg:opacity-0 lg:group-hover:opacity-100 lg:group-focus-visible:opacity-100"
+                    className="absolute inset-0 bg-linear-to-t from-ink/90 via-ink/20 to-transparent opacity-90 transition-opacity duration-300"
                   />
-                  <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 text-ink-foreground transition-[opacity,transform] duration-300 lg:translate-y-3 lg:opacity-0 lg:group-hover:translate-y-0 lg:group-hover:opacity-100 lg:group-focus-visible:translate-y-0 lg:group-focus-visible:opacity-100">
+                  <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 text-ink-foreground transition-[opacity,transform] duration-300">
                     <span className="min-w-0">
                       <span className="label-tech block text-gold">{item.category}</span>
                       <span className="mt-1 block font-display text-2xl leading-tight">
