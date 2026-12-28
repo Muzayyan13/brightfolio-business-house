@@ -86,7 +86,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "author", content: siteConfig.companyName },
       { name: "robots", content: "index, follow, max-image-preview:large, max-snippet:-1" },
       { name: "keywords", content: homeSeo.keywords },
-      { name: "theme-color", content: "#221f1c" },
+      { name: "theme-color", content: "#f7f9ff" },
       { name: "google-site-verification", content: "lL47M8kMgI-g88faqqNRbr4W4m5eKx8wvUtmQYY0giQ" },
       { name: "msvalidate.01", content: "D1A4AC4A48D6CF20F001F2CF9B547ECB" },
       { property: "og:site_name", content: siteConfig.companyName },
@@ -109,7 +109,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Manrope:wght@400;500;600;700&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap",
       },
     ],
   }),
