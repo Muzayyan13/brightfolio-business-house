@@ -932,8 +932,21 @@ main > #about {
   transform-style: flat;
 }
 @media (prefers-reduced-motion: no-preference) {
-  main > #about {
-    padding-top: calc(3rem + min(94.6px, 20.64vw));
+  .hero-runway {
+    position: relative;
+    z-index: 1;
+  }
+  #about .studio-reveal:has(.project-media) {
+    transform: none;
+    opacity: 1;
+  }
+  .plate {
+    filter: drop-shadow(0 8px 14px #02081588);
+  }
+  @media (min-width: 1024px) {
+    main > #about {
+      padding-top: 4.5rem;
+    }
   }
   .case::before,
   .case::after {
