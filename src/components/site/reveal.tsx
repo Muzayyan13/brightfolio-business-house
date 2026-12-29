@@ -17,9 +17,13 @@ export function Reveal({
 
   useEffect(() => {
     const node = ref.current;
-    if (!node || typeof IntersectionObserver === "undefined" ||
+    if (
+      !node ||
+      typeof IntersectionObserver === "undefined" ||
       window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
-      node.getBoundingClientRect().top < window.innerHeight) return;
+      node.getBoundingClientRect().top < window.innerHeight
+    )
+      return;
 
     const observer = new IntersectionObserver(
       (entries) => {
