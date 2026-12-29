@@ -59,7 +59,11 @@ export function SiteHeader() {
   return (
     <header className={cn("studio-header", scrolled && "studio-header-scrolled")}>
       <div className="container-site studio-nav">
-        <a href="#home" aria-label={`${siteConfig.companyName} home`} onClick={() => setOpen(false)}>
+        <a
+          href="#home"
+          aria-label={`${siteConfig.companyName} home`}
+          onClick={() => setOpen(false)}
+        >
           <Logo />
         </a>
         <nav aria-label="Main" className="hidden lg:block">
@@ -92,20 +96,35 @@ export function SiteHeader() {
           </button>
         </div>
       </div>
-      <div id="mobile-menu" className={cn("studio-mobile-menu lg:hidden", open && "is-open")} inert={!open}>
+      <div
+        id="mobile-menu"
+        className={cn("studio-mobile-menu lg:hidden", open && "is-open")}
+        inert={!open}
+      >
         <div className="min-h-0 overflow-hidden">
           <nav aria-label="Mobile" className="container-site studio-mobile-links">
             <ul>
               {navLinks.map((link, index) => (
                 <li key={link.href}>
-                  <a href={link.href} onClick={() => setOpen(false)} aria-current={active === link.href ? "location" : undefined}>
-                    <span>0{index + 1}</span>{link.label}<ArrowUpRight size={16} />
+                  <a
+                    href={link.href}
+                    onClick={() => setOpen(false)}
+                    aria-current={active === link.href ? "location" : undefined}
+                  >
+                    <span>0{index + 1}</span>
+                    {link.label}
+                    <ArrowUpRight size={16} />
                   </a>
                 </li>
               ))}
             </ul>
             <Button asChild variant="gold" size="cta" className="mt-5 w-full">
-              <a href={buildWhatsAppUrl()} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)}>
+              <a
+                href={buildWhatsAppUrl()}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setOpen(false)}
+              >
                 Let’s talk <ArrowUpRight />
               </a>
             </Button>
