@@ -50,17 +50,23 @@ export function Hero() {
   return (
     <section id="home" ref={hero} className="cinema-hero" aria-label="Skalaup design studio">
       <div className="cinema-frames" aria-hidden="true">
-        {scenes.map((scene, index) => (
-          <div key={scene.title} className={cn("cinema-frame", index === active && "is-active")}>
-            <img
-              src={scene.image}
-              alt=""
-              loading={index === 0 ? "eager" : "lazy"}
-              fetchPriority={index === 0 ? "high" : "auto"}
-              style={{ objectPosition: scene.position }}
-            />
-          </div>
-        ))}
+        {scenes.map(
+          (scene, index) =>
+            index === active && (
+              <div
+                key={scene.title}
+                className={cn("cinema-frame", index === active && "is-active")}
+              >
+                <img
+                  src={scene.image}
+                  alt=""
+                  loading={index === 0 ? "eager" : "lazy"}
+                  fetchPriority={index === 0 ? "high" : "auto"}
+                  style={{ objectPosition: scene.position }}
+                />
+              </div>
+            ),
+        )}
       </div>
       <div className="cinema-shade" aria-hidden="true" />
       <div className="container-site cinema-content">
