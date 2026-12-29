@@ -1,33 +1,16 @@
+import logo from "@/assets/skalaup-logo.png";
 import { siteConfig } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
 
-export function LogoMark({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 32 32" aria-hidden="true" className={cn("size-8", className)}>
-      <rect
-        x="1"
-        y="1"
-        width="30"
-        height="30"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.5"
-      />
-      <path d="M9 23V9h14" fill="none" className="stroke-gold" strokeWidth="2.5" />
-      <rect x="15" y="15" width="8" height="8" className="fill-gold" />
-    </svg>
-  );
-}
-
 export function Logo({ className }: { className?: string }) {
   return (
-    <span className={cn("studio-logo", className)}>
-      <svg viewBox="0 0 40 40" aria-hidden="true" className="studio-logo-mark">
-        <path d="M5 29 19 5h15L20 29Z" fill="currentColor" />
-        <path d="m5 29 15 0 5 7H10Z" fill="#57dbef" />
-      </svg>
-      <span>{siteConfig.companyName}</span>
-    </span>
+    <img
+      src={logo}
+      width={1024}
+      height={367}
+      className={cn("studio-logo", className)}
+      alt={siteConfig.companyName}
+    />
   );
 }
 
