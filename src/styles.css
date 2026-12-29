@@ -956,20 +956,3 @@ main > #about {
     inset: 25% 0;
   }
 }
-
-/* Keep a clear landing area for the moving sign at each section heading. */
-@media (prefers-reduced-motion: no-preference) {
-  @media (min-width: 1024px) {
-    :is(#services, #process, #portfolio, #why-us) .container-site > .studio-reveal:first-child {
-      max-width: min(48rem, calc(100% - 14rem));
-    }
-  }
-  main > #contact {
-    padding-top: 7rem;
-  }
-  @media (max-width: 1023px) {
-    main > :is(#services, #process, #portfolio, #why-us) {
-      padding-top: 7rem;
-    }
-  }
-}
