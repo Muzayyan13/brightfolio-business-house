@@ -26,9 +26,6 @@ export function Hero() {
     const sign = node.querySelector<HTMLElement>(".case");
     const about = document.getElementById("about");
     const photo = about?.querySelector<HTMLElement>(".project-media");
-    const stops = ["services", "process", "portfolio", "why-us", "contact"]
-      .map((id) => document.getElementById(id))
-      .filter((section): section is HTMLElement => section !== null);
     let frame = 0;
     const update = () => {
       frame = 0;
@@ -61,50 +58,23 @@ export function Hero() {
       const t = mobile ? Math.min(1, fraction * 3) : fraction;
       const ease = t * t * (3 - 2 * t);
       const box = photo.getBoundingClientRect();
-      const origin = node.getBoundingClientRect();
-      let width = Math.min(192, box.width * 0.39);
-      let x = box.right - width * 0.53;
-      let y = box.top + width * 0.09;
-      let opacity = mobile ? Math.max(0, 1 - 6 * t, 5 * t - 4) : 1;
-      let turn = 0;
-      // Once a sign reaches the header, fold it away between section titles.
-      // Use the same geometry on reverse scroll, with no timed transitions.
-      if (ease === 1) {
-        const clamp = (v: number) => Math.min(1, Math.max(0, v));
-        const smooth = (v: number) => v * v * (3 - 2 * v);
-        for (const section of stops) {
-          const rect = section.getBoundingClientRect();
-          const centered = mobile || section.id === "contact";
-          const nextWidth = centered ? 128 : Math.min(180, rect.width * 0.15);
-          const nextY = rect.top + (centered ? 55 : Math.min(128, rect.width * 0.08) + 46);
-          const nextX = centered
-            ? rect.width / 2
-            : rect.width / 2 + Math.min(rect.width / 2, 656) - 48 - nextWidth / 2;
-          const depart = clamp((118 - y) / 100);
-          if (!depart) break;
-          const arrival = clamp((viewport * 0.85 - nextY) / Math.max(1, viewport * 0.85 - 275));
-          const blend = smooth(depart) * (0.5 + 0.5 * smooth(arrival));
-          const lift = Math.sin(Math.PI * blend);
-          x += (nextX - x) * blend;
-          y += (nextY - y) * blend;
-          width += (nextWidth - width) * blend;
-          turn = lift * 62;
-          opacity = 1 - smooth(clamp((lift - 0.22) / 0.66));
-          if (blend < 1) break;
-        }
-      }
-      const scale = 1 + (width / sign.offsetWidth - 1) * ease;
-      const dx = x - stage.offsetLeft - stage.offsetWidth / 2;
-      const dy = y - origin.top - stage.offsetTop - stage.offsetHeight / 2;
-      stage.style.transform = `translate3d(${dx * ease}px,${dy * ease}px,0) scale(${scale}) rotateY(${turn}deg)`;
-      stage.style.opacity = String(opacity);
+      const target = Math.min(192, box.width * 0.39);
+      const scale = 1 + (target / sign.offsetWidth - 1) * ease;
+      const dx = box.right - target * 0.53 - stage.offsetLeft - stage.offsetWidth / 2;
+      const dy =
+        box.top -
+        node.getBoundingClientRect().top +
+        target * 0.09 -
+        stage.offsetTop -
+        stage.offsetHeight / 2;
+      stage.style.transform = `translate3d(${dx * ease}px,${dy * ease}px,0) scale(${scale})`;
+      stage.style.opacity = String(mobile ? Math.max(0, 1 - 6 * t, 5 * t - 4) : 1);
     };
     const schedule = () => {
       if (!frame) frame = window.requestAnimationFrame(update);
     };
     const observer = new ResizeObserver(schedule);
     observer.observe(node);
-    stops.forEach((section) => observer.observe(section));
     if (about) observer.observe(about);
     if (photo) observer.observe(photo);
     update();
