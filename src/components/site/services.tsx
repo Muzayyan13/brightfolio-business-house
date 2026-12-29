@@ -7,6 +7,7 @@ import { services, type Service } from "@/lib/site-content";
 import { buildServiceWhatsAppUrl } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
 import { WhatsAppIcon } from "./brand";
+import { ProjectMedia } from "./project-media";
 import { Reveal, SectionHeading } from "./reveal";
 
 function Deliverables({ items, className }: { items: string[]; className?: string }) {
@@ -25,16 +26,7 @@ function Deliverables({ items, className }: { items: string[]; className?: strin
 function ServiceCard({ service, onOpen }: { service: Service; onOpen: () => void }) {
   return (
     <article className="group flex h-full flex-col border border-border bg-card transition-[border-color,box-shadow] duration-300 hover:border-foreground/40 hover:shadow-[0_24px_48px_-28px_var(--foreground)]">
-      <div className="relative aspect-[4/3] overflow-hidden bg-surface">
-        <img
-          src={service.image}
-          alt={service.imageAlt}
-          loading="lazy"
-          width={1216}
-          height={912}
-          className="size-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-        />
-      </div>
+      <ProjectMedia src={service.image} alt={service.imageAlt} className="aspect-[4/3]" />
 
       <div className="flex flex-1 flex-col p-6 sm:p-7">
         <h3 className="font-display text-3xl leading-tight">
