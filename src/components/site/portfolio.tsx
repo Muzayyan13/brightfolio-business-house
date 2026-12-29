@@ -5,6 +5,7 @@ import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/compone
 import { portfolioCategories, portfolioItems, type PortfolioCategory } from "@/lib/site-content";
 import { cn } from "@/lib/utils";
 import { Reveal, SectionHeading } from "./reveal";
+import { ProjectMedia } from "./project-media";
 
 type Filter = "All Projects" | PortfolioCategory;
 const filters: Filter[] = ["All Projects", ...portfolioCategories];
@@ -71,19 +72,12 @@ export function Portfolio() {
                   aria-label={`Open image: ${item.title}, ${item.category}`}
                   className="group relative block w-full cursor-pointer overflow-hidden bg-surface text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-deep"
                 >
-                  <img
-                    src={item.image}
-                    alt={item.alt}
-                    loading="lazy"
-                    width={1216}
-                    height={912}
-                    className="aspect-[4/3] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                  />
+                  <ProjectMedia src={item.image} alt={item.alt} className="aspect-[4/3]" />
                   <span
                     aria-hidden="true"
-                    className="absolute inset-0 bg-linear-to-t from-ink/90 via-ink/20 to-transparent opacity-90 transition-opacity duration-300"
+                    className="absolute inset-0 bg-linear-to-t from-black/90 via-black/20 to-transparent opacity-90 transition-opacity duration-300"
                   />
-                  <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 text-ink-foreground transition-[opacity,transform] duration-300">
+                  <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 text-white transition-[opacity,transform] duration-300">
                     <span className="min-w-0">
                       <span className="label-tech block text-gold">{item.category}</span>
                       <span className="mt-1 block font-display text-2xl leading-tight">

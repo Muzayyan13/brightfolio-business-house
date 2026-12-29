@@ -24,7 +24,7 @@ export function Logo({ className }: { className?: string }) {
     <span className={cn("studio-logo", className)}>
       <svg viewBox="0 0 40 40" aria-hidden="true" className="studio-logo-mark">
         <path d="M5 29 19 5h15L20 29Z" fill="currentColor" />
-        <path d="m5 29 15 0 5 7H10Z" fill="#ff765e" />
+        <path d="m5 29 15 0 5 7H10Z" fill="#57dbef" />
       </svg>
       <span>{siteConfig.companyName}</span>
     </span>

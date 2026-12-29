@@ -181,50 +181,43 @@
   }
 }
 
-/* Blue and coral studio palette */
+/* Midnight studio */
 :root {
-  --background: oklch(0.985 0.009 265);
-  --foreground: oklch(0.25 0.065 265);
-  --card: oklch(1 0 0);
+  --background: oklch(0.17 0.025 255);
+  --foreground: oklch(0.96 0.012 245);
+  --card: oklch(0.215 0.03 255);
   --card-foreground: var(--foreground);
   --popover: var(--card);
   --popover-foreground: var(--foreground);
-  --primary: oklch(0.48 0.23 265);
-  --primary-foreground: oklch(0.99 0.005 265);
-  --secondary: oklch(0.94 0.025 265);
+  --primary: oklch(0.8 0.13 210);
+  --primary-foreground: oklch(0.19 0.035 255);
+  --secondary: oklch(0.26 0.035 255);
   --secondary-foreground: var(--foreground);
-  --muted: oklch(0.94 0.02 265);
-  --muted-foreground: oklch(0.44 0.045 265);
-  --accent: oklch(0.91 0.045 35);
-  --accent-foreground: oklch(0.29 0.075 265);
-  --border: oklch(0.87 0.027 265);
+  --muted: oklch(0.25 0.025 255);
+  --muted-foreground: oklch(0.76 0.035 250);
+  --accent: oklch(0.3 0.045 250);
+  --accent-foreground: var(--foreground);
+  --border: oklch(0.32 0.04 255);
   --input: var(--border);
   --ring: var(--primary);
-  --ink: oklch(0.94 0.035 265);
-  --ink-raised: oklch(0.975 0.015 265);
+  --ink: oklch(0.19 0.035 255);
+  --ink-raised: oklch(0.235 0.035 255);
   --ink-foreground: var(--foreground);
   --ink-muted: var(--muted-foreground);
-  --gold: oklch(0.48 0.23 265);
-  --gold-deep: oklch(0.43 0.21 265);
-  --surface: oklch(0.955 0.023 265);
-  --studio-coral: #ff765e;
-  --studio-blue: #3155d9;
+  --gold: var(--primary);
+  --gold-deep: oklch(0.82 0.12 210);
+  --surface: oklch(0.205 0.03 255);
+  --studio-cyan: #57dbef;
   --studio-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --radius: 1rem;
-}
-
-@utility container-site {
-  margin-inline: auto;
-  width: 100%;
-  max-width: 86rem;
-  padding-inline: clamp(1.25rem, 5vw, 5rem);
+  --font-display: "Manrope", ui-sans-serif, system-ui, sans-serif;
 }
 
 .studio-logo {
   display: inline-flex;
   align-items: center;
   gap: 0.55rem;
-  color: var(--studio-blue);
+  color: #eefaff;
   font-family: var(--font-sans);
   font-size: 1.65rem;
   font-weight: 800;
@@ -233,19 +226,20 @@
 .studio-logo-mark {
   width: 2.4rem;
   height: 2.4rem;
+  color: var(--studio-cyan);
 }
 .studio-header {
   position: fixed;
   inset: 0 0 auto;
   z-index: 40;
-  background: rgb(250 251 255 / 94%);
-  border-bottom: 1px solid var(--border);
+  background: rgb(15 22 32 / 90%);
+  border-bottom: 1px solid rgb(190 220 255 / 15%);
   color: var(--foreground);
-  backdrop-filter: blur(16px);
+  backdrop-filter: blur(18px);
   transition: box-shadow 0.25s;
 }
 .studio-header-scrolled {
-  box-shadow: 0 8px 28px rgb(35 56 130 / 10%);
+  box-shadow: 0 8px 28px rgb(0 0 0 / 25%);
 }
 .studio-nav {
   height: 5rem;
@@ -272,7 +266,7 @@
   position: absolute;
   inset: auto 0 0.35rem;
   height: 2px;
-  background: var(--studio-coral);
+  background: var(--studio-cyan);
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 0.3s var(--studio-ease);
@@ -333,58 +327,92 @@
   color: var(--primary);
 }
 
-.studio-hero {
-  padding-top: 5rem;
-  background: radial-gradient(ellipse at 10% 0%, #e5ebff, transparent 55%), #f8faff;
-  overflow: clip;
-}
-.hero-stage {
-  min-height: min(740px, 90svh);
-  display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-  align-items: center;
-  gap: clamp(2rem, 4vw, 5rem);
-  padding-block: clamp(3rem, 6vw, 7rem);
-}
-.hero-intro {
+.cinema-hero {
+  --dolly: 0;
   position: relative;
-  z-index: 1;
+  isolation: isolate;
+  display: flex;
+  min-height: max(640px, 92svh);
+  overflow: hidden;
+  background: #111923;
+  color: #f4f8ff;
 }
-.studio-kicker {
+.cinema-frames,
+.cinema-frame,
+.cinema-shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.cinema-frames {
+  z-index: -2;
+  overflow: hidden;
+}
+.cinema-frame {
+  opacity: 0;
+  transition: opacity 0.85s var(--studio-ease);
+}
+.cinema-frame.is-active {
+  opacity: 1;
+}
+.cinema-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(calc(1.045 + var(--dolly) * 0.12)) translateY(calc(var(--dolly) * -2%));
+  will-change: transform;
+}
+.cinema-shade {
+  z-index: -1;
+  background:
+    linear-gradient(90deg, rgb(9 16 26 / 91%) 0%, rgb(9 16 26 / 72%) 32%, rgb(9 16 26 / 15%) 72%),
+    linear-gradient(0deg, rgb(9 16 26 / 88%), transparent 28%);
+}
+.cinema-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;
+  padding-block: 9rem 2rem;
+  gap: 3rem;
+}
+.cinema-copy {
+  max-width: 55rem;
+  margin-block: auto;
+}
+.cinema-kicker {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
-  color: var(--primary);
-  font-size: 0.72rem;
-  font-weight: 800;
-  letter-spacing: 0.16em;
+  gap: 0.8rem;
+  color: #99ecfa;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
 }
-.studio-kicker-dot {
-  width: 0.6rem;
-  height: 0.6rem;
-  border-radius: 50%;
-  background: var(--studio-coral);
-  box-shadow: 0 0 0 5px rgb(255 118 94 / 15%);
+.cinema-kicker span {
+  height: 2px;
+  width: 2.5rem;
+  background: var(--studio-cyan);
+  box-shadow: 0 0 14px rgb(87 219 239 / 55%);
 }
-.studio-hero-title {
-  margin-top: 1.6rem;
-  font-family: var(--font-sans);
-  font-size: clamp(3.1rem, 5.7vw, 6.3rem);
-  font-weight: 700;
-  line-height: 1.02;
-  letter-spacing: -0.075em;
-}
-.studio-hero-title span {
-  display: block;
-  color: var(--primary);
-}
-.studio-hero-description {
-  max-width: 34rem;
+.cinema-copy h1 {
   margin-top: 1.5rem;
-  color: var(--muted-foreground);
-  font-size: clamp(1rem, 1.4vw, 1.17rem);
-  line-height: 1.75;
+  font-size: clamp(3.3rem, 7.2vw, 8rem);
+  line-height: 0.99;
+  letter-spacing: -0.075em;
+  font-weight: 700;
+}
+.cinema-copy h1 em {
+  color: #a0eff9;
+  font-style: normal;
+}
+.cinema-description {
+  max-width: 37rem;
+  margin-top: 1.6rem;
+  color: #e1e8f1;
+  font-size: clamp(1rem, 1.4vw, 1.2rem);
+  line-height: 1.7;
 }
 .hero-actions {
   display: flex;
@@ -395,160 +423,130 @@
 .hero-actions a {
   border-radius: 999px;
 }
-.hero-scroll {
-  display: inline-flex;
+.cinema-controls {
+  display: flex;
+  justify-content: space-between;
   align-items: center;
-  gap: 0.7rem;
-  margin-top: 2.6rem;
-  color: var(--muted-foreground);
-  font-size: 0.8rem;
-  font-weight: 600;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgb(220 240 255 / 25%);
 }
-.hero-scroll span {
-  display: grid;
-  place-items: center;
-  width: 2.3rem;
-  height: 2.3rem;
-  border: 1px solid var(--border);
-  border-radius: 50%;
-  color: var(--primary);
-}
-.sign-scene {
-  --approach: 0.25;
-  position: relative;
-  isolation: isolate;
-  min-width: 0;
-  aspect-ratio: 1.12;
-  overflow: hidden;
-  border: 1px solid #b8c8ff;
-  border-radius: clamp(1.25rem, 3vw, 2.5rem);
-  background: radial-gradient(ellipse at 55% 36%, #f5f7ff 0%, #d1dfff 45%, #a8bdf9 100%);
-  box-shadow:
-    0 26px 60px -25px rgb(58 85 176 / 35%),
-    inset 0 1px 0 #fff;
-  perspective: 900px;
-}
-.scene-grid {
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(rgb(67 96 188 / 12%) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(67 96 188 / 12%) 1px, transparent 1px);
-  background-size: 32px 32px;
-  mask-image: linear-gradient(#000, transparent 85%);
-}
-.scene-floor {
-  position: absolute;
-  inset: 55% -50% -80%;
-  transform: perspective(250px) rotateX(52deg);
-  transform-origin: top;
-  background-image:
-    linear-gradient(rgb(66 92 174 / 20%) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(66 92 174 / 20%) 1px, transparent 1px);
-  background-size: 34px 34px;
-}
-.scene-top,
-.scene-bottom {
-  position: absolute;
-  z-index: 2;
+.cinema-scroll,
+.cinema-selector {
   display: flex;
   align-items: center;
-  font-size: clamp(0.55rem, 0.8vw, 0.7rem);
-  font-weight: 800;
-  letter-spacing: 0.13em;
-  color: #324b98;
+  gap: 0.8rem;
 }
-.scene-top {
-  top: 1.4rem;
-  left: 1.4rem;
-  right: 1.4rem;
-  justify-content: space-between;
-  gap: 0.5rem;
+.cinema-scroll,
+.cinema-caption,
+.cinema-count {
+  font-size: 0.8rem;
+  color: #dce8f3;
 }
-.scene-bottom {
-  bottom: 1.3rem;
-  left: 1.4rem;
-  gap: 0.6rem;
+.cinema-count {
+  color: #a0eff9;
+  font-variant-numeric: tabular-nums;
 }
-.scene-indicator {
-  width: 0.55rem;
-  height: 0.55rem;
+.cinema-selector button {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid rgb(230 245 255 / 35%);
   border-radius: 50%;
-  background: var(--studio-coral);
-  box-shadow: 0 0 0 4px rgb(255 118 94 / 20%);
+  background: rgb(15 22 32 / 40%);
+  transition:
+    background 0.25s,
+    border-color 0.25s;
 }
-.sign-model {
+.cinema-selector button:hover {
+  background: rgb(87 219 239 / 20%);
+  border-color: var(--studio-cyan);
+}
+
+.project-media {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--surface);
+  perspective: 900px;
+}
+.project-media-layer {
   position: absolute;
+  inset: 0;
+  overflow: hidden;
+  transform: scale(1.01);
+  transition:
+    transform 0.7s var(--studio-ease),
+    filter 0.7s var(--studio-ease);
+}
+.project-media img {
   width: 100%;
   height: 100%;
+  object-fit: cover;
+}
+.project-light,
+.project-reflection {
+  position: absolute;
   inset: 0;
-  overflow: visible;
-  transform: scale(calc(0.72 + var(--approach) * 0.38))
-    rotateY(calc((1 - var(--approach)) * -12deg));
-  transform-origin: center;
-  will-change: transform;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.65s var(--studio-ease);
 }
-.sign-light-strip {
-  filter: drop-shadow(0 3px 5px #fff1b3);
+.project-light {
+  mix-blend-mode: screen;
+  background: radial-gradient(ellipse at 55% 30%, rgb(255 219 156 / 42%), transparent 54%);
 }
-.sign-light-beam {
-  opacity: calc(0.55 + var(--approach) * 0.45);
+.project-reflection {
+  background: linear-gradient(115deg, transparent 30%, rgb(226 243 255 / 15%) 47%, transparent 64%);
+  transform: translateX(-100%);
+  transition:
+    transform 0.9s var(--studio-ease),
+    opacity 0.5s;
 }
-
-main > section:not(.studio-hero) {
-  padding-block: clamp(4rem, 8vw, 8rem);
+.project-media[data-kind="signage"] .project-light {
+  background:
+    radial-gradient(ellipse at 32% 37%, rgb(255 190 95 / 65%), transparent 28%),
+    radial-gradient(ellipse at 72% 26%, rgb(255 211 139 / 55%), transparent 29%);
 }
-main h2,
-main h3 {
-  text-wrap: balance;
+.project-media[data-kind="exhibition"] .project-light {
+  background: radial-gradient(ellipse at 48% 48%, rgb(255 217 159 / 55%), transparent 52%);
 }
-main h2,
-main article h3,
-#process h3,
-#why-us h3 {
-  font-family: var(--font-sans);
-  letter-spacing: -0.045em;
+.project-media[data-kind="wood"] .project-light {
+  background: radial-gradient(ellipse at 72% 20%, rgb(255 225 177 / 45%), transparent 58%);
 }
-main article,
-#portfolio button.group,
-#why-us li {
-  border-radius: 1.15rem;
+.project-media[data-kind="display"] .project-light {
+  background: radial-gradient(ellipse at 45% 15%, rgb(255 231 190 / 55%), transparent 48%);
 }
-main article {
-  box-shadow: 0 8px 24px rgb(48 74 156 / 6%);
+.project-media[data-kind="digital"] .project-light {
+  background: radial-gradient(ellipse at 55% 40%, rgb(91 204 255 / 48%), transparent 58%);
 }
-#about img,
-#process img {
-  border-radius: 0.8rem;
+#portfolio button.group > span {
+  pointer-events: none;
 }
-#process .bg-ink-raised {
-  border-radius: 1.15rem;
-  overflow: hidden;
-}
-#contact {
-  background-image: radial-gradient(ellipse at 80% 0%, #d5dfff, transparent 60%);
-}
-footer .studio-logo {
-  font-size: 2rem;
-}
-:where(a, button):focus-visible {
-  outline: 2px solid var(--primary);
-  outline-offset: 3px;
-}
-
 @media (prefers-reduced-motion: no-preference) {
-  .studio-kicker,
-  .studio-hero-title,
-  .studio-hero-description,
-  .hero-actions {
-    animation: studio-rise 0.8s var(--studio-ease) both;
+  article:hover .project-media-layer,
+  article:focus-within .project-media-layer,
+  button.group:hover .project-media-layer,
+  button.group:focus-visible .project-media-layer,
+  .project-media:hover .project-media-layer {
+    transform: scale(1.055) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+    filter: brightness(1.08);
   }
-  .studio-hero-title {
-    animation-delay: 0.08s;
+  article:hover .project-light,
+  article:focus-within .project-light,
+  button.group:hover .project-light,
+  button.group:focus-visible .project-light,
+  .project-media:hover .project-light {
+    opacity: 1;
   }
-  .studio-hero-description,
-  .hero-actions {
-    animation-delay: 0.16s;
+  article:hover .project-reflection,
+  button.group:hover .project-reflection,
+  button.group:focus-visible .project-reflection,
+  .project-media:hover .project-reflection {
+    opacity: 1;
+    transform: translateX(100%);
   }
   .studio-reveal {
     transition:
@@ -564,28 +562,48 @@ footer .studio-logo {
     transform: none;
   }
   main article,
-  #why-us li {
+  #why-us li,
+  #process .bg-ink-raised {
     transition:
-      transform 0.3s var(--studio-ease),
-      box-shadow 0.3s;
+      transform 0.35s var(--studio-ease),
+      box-shadow 0.35s;
   }
   @media (hover: hover) {
     main article:hover,
-    #why-us li:hover {
+    #why-us li:hover,
+    #process .bg-ink-raised:hover {
       transform: translateY(-4px);
-      box-shadow: 0 16px 32px rgb(48 74 156 / 12%);
+      box-shadow: 0 15px 35px rgb(0 0 0 / 25%);
     }
   }
 }
-@keyframes studio-rise {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
+main > section:not(.cinema-hero) {
+  padding-block: clamp(4rem, 8vw, 8rem);
+}
+main h2,
+main h3 {
+  text-wrap: balance;
+  letter-spacing: -0.045em;
+}
+main article,
+#portfolio button.group,
+#why-us li,
+#process .bg-ink-raised {
+  border-radius: 1.15rem;
+  overflow: hidden;
+}
+#about .project-media {
+  border-radius: 1rem;
+}
+#contact {
+  background-image: radial-gradient(ellipse at 80% 0%, rgb(50 126 157 / 18%), transparent 60%);
+}
+footer .studio-logo {
+  font-size: 2rem;
+}
+:where(a, button):focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
 }
 @media (min-width: 1024px) {
   .studio-mobile-menu {
@@ -599,39 +617,24 @@ footer .studio-logo {
   .studio-menu-toggle {
     display: inline-flex;
   }
-  .studio-hero {
-    padding-top: 4.5rem;
-  }
-  .hero-stage {
-    min-height: auto;
-    gap: 2rem;
-  }
-  .studio-hero-title {
-    font-size: clamp(2.8rem, 5.8vw, 4.5rem);
+  .cinema-content {
+    padding-top: 8rem;
   }
 }
 @media (max-width: 767px) {
-  .hero-stage {
-    grid-template-columns: 1fr;
-    padding-block: 2.8rem 2rem;
+  .cinema-hero {
+    min-height: max(620px, 88svh);
   }
-  .studio-hero-title {
+  .cinema-shade {
+    background:
+      linear-gradient(90deg, rgb(9 16 26 / 75%), rgb(9 16 26 / 35%)),
+      linear-gradient(0deg, rgb(9 16 26 / 90%), transparent 38%);
+  }
+  .cinema-copy h1 {
     font-size: clamp(3rem, 11vw, 5rem);
   }
-  .hero-scroll {
-    margin-top: 1.5rem;
-  }
-  .sign-scene {
-    aspect-ratio: 1.25;
-  }
-  .scene-top {
-    top: 1rem;
-    left: 1rem;
-    right: 1rem;
-  }
-  .scene-bottom {
-    bottom: 1rem;
-    left: 1rem;
+  .cinema-caption {
+    display: none;
   }
 }
 @media (max-width: 420px) {
@@ -650,8 +653,25 @@ footer .studio-logo {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }
-  .sign-model {
-    transform: none;
+  .cinema-frame img,
+  .project-media-layer {
+    transform: none !important;
     will-change: auto;
   }
+}
+
+/* Let the existing illuminated surfaces brighten as a card is inspected. */
+.project-media[data-kind="signage"] .project-media-layer {
+  filter: brightness(0.8) saturate(0.85);
+}
+@media (hover: hover) {
+  article:hover .project-media[data-kind="signage"] .project-media-layer,
+  button.group:hover .project-media[data-kind="signage"] .project-media-layer,
+  .project-media[data-kind="signage"]:hover .project-media-layer {
+    filter: brightness(1.12) saturate(1.08);
+  }
+}
+article:focus-within .project-media[data-kind="signage"] .project-media-layer,
+button.group:focus-visible .project-media[data-kind="signage"] .project-media-layer {
+  filter: brightness(1.12) saturate(1.08);
 }

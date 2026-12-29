@@ -1,6 +1,7 @@
 import { processAppliesTo, processStages } from "@/lib/site-content";
 import { cn } from "@/lib/utils";
 import { Reveal, SectionHeading } from "./reveal";
+import { ProjectMedia } from "./project-media";
 
 export function Process() {
   return (
@@ -42,13 +43,10 @@ export function Process() {
 
                   <div className={cn("pb-12 lg:pb-0", last && "pb-0")}>
                     <div className="border border-ink-foreground/10 bg-ink-raised">
-                      <img
+                      <ProjectMedia
                         src={stage.image}
                         alt={stage.imageAlt}
-                        loading="lazy"
-                        width={1216}
-                        height={912}
-                        className="aspect-[4/3] w-full object-cover"
+                        className="aspect-[4/3]"
                       />
                       <div className="p-6 sm:p-8">
                         <p className="label-tech text-gold">Stage {stage.number}</p>
