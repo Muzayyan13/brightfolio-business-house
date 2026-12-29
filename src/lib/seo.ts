@@ -25,7 +25,7 @@ const serviceKeywords = [
 ];
 
 export const homeSeo = {
-  title: siteConfig.companyName,
+  title: `${siteConfig.companyName} | Exhibition Design, Signage & Web Development`,
   description:
     "Skalaup delivers website development, graphic design, exhibition design, signage, joinery, visual merchandising, custom furniture & technical 3D drawings.",
   keywords: serviceKeywords.join(", "),
@@ -46,10 +46,24 @@ export function buildStructuredData(): Record<string, unknown> {
         "@id": `${siteConfig.siteUrl}/#website`,
         url: homeSeo.canonicalUrl,
         name: siteConfig.companyName,
+        publisher: { "@id": siteConfig.siteUrl + "/#organization" },
+        inLanguage: "en",
         description: homeSeo.description,
       },
       {
+        "@type": "WebPage",
+        "@id": siteConfig.siteUrl + "/#webpage",
+        url: homeSeo.canonicalUrl,
+        name: homeSeo.title,
+        description: homeSeo.description,
+        isPartOf: { "@id": siteConfig.siteUrl + "/#website" },
+        about: { "@id": siteConfig.siteUrl + "/#organization" },
+        image: homeSeo.ogImageUrl,
+        inLanguage: "en",
+      },
+      {
         "@type": "ProfessionalService",
+        image: homeSeo.ogImageUrl,
         "@id": `${siteConfig.siteUrl}/#organization`,
         name: siteConfig.companyName,
         url: homeSeo.canonicalUrl,
@@ -76,6 +90,8 @@ export function buildStructuredData(): Record<string, unknown> {
             itemOffered: {
               "@type": "Service",
               name: service.title,
+              url: homeSeo.canonicalUrl + "#" + service.id,
+              image: new URL(service.image, homeSeo.canonicalUrl).href,
               description: service.description,
               serviceType: service.deliverables,
               provider: { "@id": `${siteConfig.siteUrl}/#organization` },

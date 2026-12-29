@@ -89,6 +89,7 @@ export function Services() {
         <ul className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-12">
           {services.map((service, index) => (
             <li
+              id={service.id}
               key={service.id}
               className={cn(
                 "lg:col-span-4",
