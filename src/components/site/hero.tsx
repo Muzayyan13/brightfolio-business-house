@@ -25,6 +25,7 @@ export function Hero() {
     const stage = node.querySelector<HTMLElement>(".model-stage");
     const sign = node.querySelector<HTMLElement>(".case");
     const about = document.getElementById("about");
+    const photo = about?.querySelector<HTMLElement>(".project-media");
     let frame = 0;
     const update = () => {
       frame = 0;
@@ -42,24 +43,30 @@ export function Hero() {
             ),
           );
       node.style.setProperty("--dolly", String(progress));
-      if (!stage || !sign || !about) return;
+      if (!stage || !sign || !about || !photo) return;
       if (reduced.matches) {
         stage.style.removeProperty("transform");
         stage.style.removeProperty("opacity");
         return;
       }
       const bounds = about.getBoundingClientRect();
-      const mobile = window.innerWidth <= 850;
+      const mobile = window.innerWidth < 1024;
       const viewport = window.innerHeight;
       const start = Math.min(viewport, node.offsetHeight);
       const fraction = Math.min(1, Math.max(0, (start - bounds.top) / Math.max(1, start - 145)));
       // On narrow screens the headline fills the path, so re-enter below it.
       const t = mobile ? Math.min(1, fraction * 3) : fraction;
       const ease = t * t * (3 - 2 * t);
-      const target = Math.min(220, bounds.width * 0.48);
+      const box = photo.getBoundingClientRect();
+      const target = Math.min(192, box.width * 0.39);
       const scale = 1 + (target / sign.offsetWidth - 1) * ease;
-      const dx = bounds.width / 2 - stage.offsetLeft - stage.offsetWidth / 2;
-      const dy = node.offsetHeight + 22 + target * 0.215 - stage.offsetTop - stage.offsetHeight / 2;
+      const dx = box.right - target * 0.53 - stage.offsetLeft - stage.offsetWidth / 2;
+      const dy =
+        box.top -
+        node.getBoundingClientRect().top +
+        target * 0.09 -
+        stage.offsetTop -
+        stage.offsetHeight / 2;
       stage.style.transform = `translate3d(${dx * ease}px,${dy * ease}px,0) scale(${scale})`;
       stage.style.opacity = String(mobile ? Math.max(0, 1 - 6 * t, 5 * t - 4) : 1);
     };
@@ -68,6 +75,8 @@ export function Hero() {
     };
     const observer = new ResizeObserver(schedule);
     observer.observe(node);
+    if (about) observer.observe(about);
+    if (photo) observer.observe(photo);
     update();
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule);
