@@ -920,3 +920,26 @@ main > #about {
     font-size: 0.77rem;
   }
 }
+
+/* The sign travels across the section boundary, behind the hero controls. */
+.hero-runway .cinema-hero {
+  overflow: visible;
+}
+.hero-runway {
+  overflow: clip visible;
+}
+.model-stage {
+  transform-style: flat;
+}
+@media (prefers-reduced-motion: no-preference) {
+  main > #about {
+    padding-top: calc(3rem + min(94.6px, 20.64vw));
+  }
+  .case::before,
+  .case::after {
+    opacity: calc(1 - var(--dolly));
+  }
+  .model-stage::before {
+    inset: 25% 0;
+  }
+}
