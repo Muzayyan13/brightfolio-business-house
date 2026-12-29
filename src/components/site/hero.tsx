@@ -22,6 +22,9 @@ export function Hero() {
     const node = hero.current;
     if (!node) return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const stage = node.querySelector<HTMLElement>(".model-stage");
+    const sign = node.querySelector<HTMLElement>(".case");
+    const about = document.getElementById("about");
     let frame = 0;
     const update = () => {
       frame = 0;
@@ -39,15 +42,38 @@ export function Hero() {
             ),
           );
       node.style.setProperty("--dolly", String(progress));
+      if (!stage || !sign || !about) return;
+      if (reduced.matches) {
+        stage.style.removeProperty("transform");
+        stage.style.removeProperty("opacity");
+        return;
+      }
+      const bounds = about.getBoundingClientRect();
+      const mobile = window.innerWidth <= 850;
+      const viewport = window.innerHeight;
+      const start = Math.min(viewport, node.offsetHeight);
+      const fraction = Math.min(1, Math.max(0, (start - bounds.top) / Math.max(1, start - 145)));
+      // On narrow screens the headline fills the path, so re-enter below it.
+      const t = mobile ? Math.min(1, fraction * 3) : fraction;
+      const ease = t * t * (3 - 2 * t);
+      const target = Math.min(220, bounds.width * 0.48);
+      const scale = 1 + (target / sign.offsetWidth - 1) * ease;
+      const dx = bounds.width / 2 - stage.offsetLeft - stage.offsetWidth / 2;
+      const dy = node.offsetHeight + 22 + target * 0.215 - stage.offsetTop - stage.offsetHeight / 2;
+      stage.style.transform = `translate3d(${dx * ease}px,${dy * ease}px,0) scale(${scale})`;
+      stage.style.opacity = String(mobile ? Math.max(0, 1 - 6 * t, 5 * t - 4) : 1);
     };
     const schedule = () => {
       if (!frame) frame = window.requestAnimationFrame(update);
     };
+    const observer = new ResizeObserver(schedule);
+    observer.observe(node);
     update();
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule);
     reduced.addEventListener("change", schedule);
     return () => {
+      observer.disconnect();
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
       reduced.removeEventListener("change", schedule);
