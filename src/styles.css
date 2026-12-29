@@ -517,42 +517,27 @@ html {
   background: var(--surface);
   perspective: 900px;
 }
-.project-media-layer {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  transform: scale(1.01);
-  transition:
-    transform 0.7s var(--studio-ease),
-    filter 0.7s var(--studio-ease);
-}
+
 .project-media img {
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
-.project-media canvas {
+.project-media .lamp {
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+  opacity: 0;
   pointer-events: none;
-  opacity: 1;
-  transition: opacity 0.55s ease-out;
+  mix-blend-mode: screen;
+  filter: url(#emit);
+  transition: opacity 0.55s;
 }
 :is(article, button.group, .project-media, .bg-ink-raised):is(:hover, :focus-within, :active)
-  .project-media-layer
-  canvas {
-  opacity: 0;
+  .lamp {
+  opacity: 0.7;
 }
 #portfolio button.group > span {
   pointer-events: none;
-}
-@media (hover: none) {
-  .project-media canvas {
-    opacity: 0.45;
-  }
 }
 @media (prefers-reduced-motion: no-preference) {
   .studio-reveal {
@@ -686,5 +671,124 @@ footer .studio-logo {
   #portfolio button.group svg,
   #why-us li svg {
     transition: transform 0.3s;
+  }
+}
+.model-track {
+  --travel: 0.5;
+  height: 150svh;
+  background: #090f18;
+}
+.model-stage {
+  position: sticky;
+  top: 4.5rem;
+  height: calc(100svh - 4.5rem);
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  perspective: 1100px;
+  background:
+    radial-gradient(ellipse at 50% 45%, #233c50, transparent 67%),
+    repeating-linear-gradient(90deg, #101923 0 3px, #101621 4px 6px);
+}
+.model-stage:before {
+  content: "";
+  position: absolute;
+  bottom: 14%;
+  width: 65%;
+  height: 9%;
+  background: radial-gradient(ellipse, #6deaff55, transparent 68%);
+  filter: blur(12px);
+  opacity: var(--travel);
+}
+.model-stage a {
+  position: absolute;
+  bottom: 8%;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--primary);
+  padding: 12px;
+}
+.case {
+  --w: min(68vw, 100svh, 920px);
+  --d: calc(var(--w) * 0.085);
+  position: relative;
+  width: var(--w);
+  height: calc(var(--w) * 0.43);
+  transform-style: preserve-3d;
+  transform: translateZ(calc((var(--travel) - 1) * 550px))
+    rotateY(calc(68deg - var(--travel) * 82deg)) rotateX(calc(-16deg + var(--travel) * 22deg));
+}
+.case > * {
+  position: absolute;
+  backface-visibility: hidden;
+}
+.plate {
+  inset: 0;
+  display: grid;
+  place-items: center;
+  transform: translateZ(calc(var(--d) / 2));
+  background: linear-gradient(145deg, #364655, #101927 48%, #1c2936);
+  border: 2px solid #8697a6;
+  box-shadow:
+    inset 0 0 0 4px #101927,
+    inset 0 0 0 5px #73ebff,
+    0 0 20px #63dcff44;
+}
+.plate .studio-logo {
+  width: 78%;
+  height: auto;
+  filter: url(#brand-tone) drop-shadow(0 0 calc(var(--travel) * 7px) #5fefff99);
+  opacity: calc(0.43 + var(--travel) * 0.57);
+}
+.rear {
+  transform: rotateY(180deg) translateZ(calc(var(--d) / 2));
+}
+.edge {
+  background: linear-gradient(105deg, #152336, #536575 45%, #1b2b38 85%, #09121f);
+  border: 1px solid #526071;
+}
+.left-edge,
+.right-edge {
+  height: 100%;
+  width: var(--d);
+  top: 0;
+  left: calc(50% - var(--d) / 2);
+  transform: rotateY(-90deg) translateZ(calc(var(--w) / 2));
+}
+.right-edge {
+  transform: rotateY(90deg) translateZ(calc(var(--w) / 2));
+}
+.upper,
+.lower {
+  width: 100%;
+  height: var(--d);
+  top: calc(50% - var(--d) / 2);
+  transform: rotateX(90deg) translateZ(calc(var(--w) * 0.215));
+}
+.lower {
+  transform: rotateX(-90deg) translateZ(calc(var(--w) * 0.215));
+  background: linear-gradient(#172431 45%, #a4f6ff 46% 54%, #12202a 55%);
+}
+@media (max-width: 700px) {
+  .case {
+    --w: 85vw;
+  }
+  .model-track {
+    height: 110svh;
+  }
+  .model-stage {
+    height: 65svh;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .model-track {
+    height: auto;
+    --travel: 0.9 !important;
+  }
+  .model-stage {
+    position: relative;
+    top: 0;
+    height: 60svh;
   }
 }
