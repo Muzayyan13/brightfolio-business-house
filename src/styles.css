@@ -373,11 +373,10 @@ html {
 }
 
 .cinema-hero {
-  --dolly: 0;
   position: relative;
   isolation: isolate;
   display: flex;
-  min-height: max(640px, 92svh);
+  min-height: max(640px, 100svh);
   overflow: hidden;
   background: #111923;
   color: #f4f8ff;
@@ -569,7 +568,7 @@ html {
     }
   }
 }
-main > section:not(.cinema-hero) {
+main > section:not(.hero-runway) {
   padding-block: clamp(4rem, 8vw, 8rem);
 }
 main h2,
@@ -673,51 +672,83 @@ footer .studio-logo {
     transition: transform 0.3s;
   }
 }
+
+.hero-runway {
+  --dolly: 0;
+  padding-bottom: 65svh;
+  background: var(--background);
+}
+.cinema-hero {
+  position: sticky;
+  top: 0;
+}
+.cinema-content {
+  position: relative;
+  gap: 2rem;
+  padding-block: 7.5rem 2rem;
+}
+.cinema-copy {
+  width: 49%;
+}
+.cinema-copy h1 {
+  font-size: clamp(2.7rem, 5.5vw, 5rem);
+  letter-spacing: -0.062em;
+  line-height: 1.05;
+}
+.cinema-description {
+  max-width: 28rem;
+  font-size: 1.02rem;
+}
+.cinema-shade {
+  background:
+    linear-gradient(90deg, #07111df7, #09121ed9 32%, #09121e33 77%),
+    linear-gradient(0deg, #08121ff2, transparent 35%);
+}
 .model-track {
-  --travel: 0.5;
-  height: 150svh;
-  background: #090f18;
+  --travel: calc(0.39 + var(--dolly) * 0.59);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
 }
 .model-stage {
-  position: sticky;
-  top: 4.5rem;
-  height: calc(100svh - 4.5rem);
-  overflow: hidden;
+  position: absolute;
+  left: 51%;
+  right: 2%;
+  top: 12%;
+  bottom: 16%;
   display: grid;
   place-items: center;
-  perspective: 1100px;
-  background:
-    radial-gradient(ellipse at 50% 45%, #233c50, transparent 67%),
-    repeating-linear-gradient(90deg, #101923 0 3px, #101621 4px 6px);
+  perspective: 1050px;
 }
 .model-stage:before {
   content: "";
   position: absolute;
-  bottom: 14%;
-  width: 65%;
-  height: 9%;
-  background: radial-gradient(ellipse, #6deaff55, transparent 68%);
-  filter: blur(12px);
+  inset: 12% 0;
+  background: radial-gradient(ellipse, #66edff66, transparent 66%);
   opacity: var(--travel);
 }
-.model-stage a {
+.case::before,
+.case::after {
+  content: "";
   position: absolute;
-  bottom: 8%;
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  color: var(--primary);
-  padding: 12px;
+  bottom: 100%;
+  width: 3px;
+  height: 100vh;
+  background: linear-gradient(90deg, #111, #aabaca, #19232b);
+  left: 14%;
+}
+.case::after {
+  left: 86%;
 }
 .case {
-  --w: min(68vw, 100svh, 920px);
+  --w: min(42vw, 76svh, 740px);
   --d: calc(var(--w) * 0.085);
   position: relative;
   width: var(--w);
   height: calc(var(--w) * 0.43);
   transform-style: preserve-3d;
   transform: translateZ(calc((var(--travel) - 1) * 550px))
-    rotateY(calc(68deg - var(--travel) * 82deg)) rotateX(calc(-16deg + var(--travel) * 22deg));
+    rotateY(calc(68deg - var(--travel) * 82deg)) rotateX(0deg);
 }
 .case > * {
   position: absolute;
@@ -770,25 +801,136 @@ footer .studio-logo {
   transform: rotateX(-90deg) translateZ(calc(var(--w) * 0.215));
   background: linear-gradient(#172431 45%, #a4f6ff 46% 54%, #12202a 55%);
 }
-@media (max-width: 700px) {
-  .case {
-    --w: 85vw;
+
+@media (max-width: 1000px) {
+  .hero-actions a {
+    padding-inline: 1rem;
   }
-  .model-track {
-    height: 110svh;
+}
+@media (max-width: 850px) {
+  .hero-runway {
+    padding-bottom: 44svh;
+  }
+  .cinema-content {
+    padding-top: calc(5rem + min(39vw, 14rem));
+    gap: 1.5rem;
+    padding-bottom: 1rem;
+  }
+  .cinema-copy {
+    width: 100%;
+  }
+  .cinema-copy h1 {
+    font-size: clamp(2.1rem, 8.8vw, 3.2rem);
+    margin-top: 0.8rem;
+  }
+  .cinema-copy h1 em br {
+    display: none;
+  }
+  .cinema-copy h1 em br:after {
+    content: " ";
+  }
+  .cinema-description {
+    margin-top: 0.8rem;
+    font-size: 0.94rem;
+  }
+  .cinema-kicker {
+    font-size: 0.62rem;
+  }
+  .hero-actions {
+    margin-top: 1rem;
+    flex-direction: row;
+  }
+  .hero-actions a {
+    font-size: 0.8rem;
+    width: auto;
+    padding-inline: 0.85rem;
   }
   .model-stage {
-    height: 65svh;
+    inset: 4.55rem 0 auto;
+    height: min(39vw, 14rem);
+  }
+  .case {
+    --w: min(72vw, 25rem);
+  }
+  .cinema-scroll {
+    display: none;
+  }
+  .cinema-controls {
+    padding: 0.6rem 4rem 0.6rem 0;
+  }
+  .cinema-caption {
+    display: none;
+  }
+  .cinema-shade {
+    background: linear-gradient(0deg, #07111d 0%, #07111de6 52%, #07111d40);
+  }
+}
+#portfolio button.group,
+#services article {
+  transition:
+    box-shadow 0.35s,
+    transform 0.35s,
+    border-color 0.35s;
+}
+#portfolio button.group > span:last-child,
+#services article h3,
+#services article button svg {
+  transition:
+    transform 0.4s var(--studio-ease),
+    color 0.35s;
+}
+#services article:is(:hover, :focus-within) {
+  border-color: var(--primary);
+  box-shadow: 0 18px 42px #02081088;
+}
+#services article:is(:hover, :focus-within) h3 {
+  color: var(--primary);
+}
+#portfolio button.group:is(:hover, :focus-visible) {
+  box-shadow: 0 0 0 2px var(--primary);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .project-media img {
+    transition:
+      scale 0.75s var(--studio-ease),
+      opacity 0.45s;
+  }
+  :is(#portfolio button.group, #services article):is(:hover, :focus-within) .project-media img {
+    scale: 1.055;
+  }
+  #portfolio button.group:is(:hover, :focus-visible) > span:last-child {
+    transform: translateY(-8px);
+  }
+  #services article:is(:hover, :focus-within) button svg {
+    transform: translate(4px, -4px);
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .model-track {
-    height: auto;
-    --travel: 0.9 !important;
+  .hero-runway {
+    padding-bottom: 0;
   }
-  .model-stage {
+  .model-track {
+    --travel: 0.85;
+  }
+}
+@media (max-height: 680px) {
+  .hero-runway {
+    padding-bottom: 0;
+  }
+  .cinema-hero {
     position: relative;
-    top: 0;
-    height: 60svh;
+  }
+}
+@media (max-width: 850px) {
+  .cinema-copy h1 {
+    letter-spacing: -0.045em;
+    word-spacing: 0.045em;
+  }
+  .hero-actions {
+    gap: 0.5rem;
+  }
+  .hero-actions a {
+    padding-inline: 0.65rem;
+    font-size: 0.77rem;
   }
 }

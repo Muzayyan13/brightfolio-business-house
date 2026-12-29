@@ -27,7 +27,17 @@ export function Hero() {
       frame = 0;
       const progress = reduced.matches
         ? 0
-        : Math.min(1, Math.max(0, -node.getBoundingClientRect().top / node.offsetHeight));
+        : Math.min(
+            1,
+            Math.max(
+              0,
+              -node.getBoundingClientRect().top /
+                Math.max(
+                  window.innerHeight * 0.38,
+                  node.offsetHeight - (node.firstElementChild?.clientHeight ?? 0),
+                ),
+            ),
+          );
       node.style.setProperty("--dolly", String(progress));
     };
     const schedule = () => {
@@ -49,9 +59,8 @@ export function Hero() {
     setActive((current) => (current + direction + scenes.length) % scenes.length);
 
   return (
-    <>
-      {" "}
-      <section id="home" ref={hero} className="cinema-hero" aria-label="Skalaup design studio">
+    <section id="home" ref={hero} className="hero-runway" aria-label="Skalaup design studio">
+      <div className="cinema-hero">
         <div className="cinema-frames" aria-hidden="true">
           {scenes.map(
             (scene, index) =>
@@ -72,6 +81,7 @@ export function Hero() {
           )}
         </div>
         <div className="cinema-shade" aria-hidden="true" />
+        <LightboxModel />
         <div className="container-site cinema-content">
           <div className="cinema-copy">
             <p className="cinema-kicker">
@@ -80,11 +90,15 @@ export function Hero() {
             <h1>
               Spaces, signage
               <br />
-              &amp; <em>digital experiences.</em>
+              &amp;{" "}
+              <em>
+                digital <br />
+                experiences.
+              </em>
             </h1>
             <p className="cinema-description">
-              From the first concept to production-ready drawings, we design spaces and digital
-              experiences with practical precision.
+              We design exhibition stands, signage and websites, and prepare the technical drawings
+              that bring spaces to life.
             </p>
             <div className="hero-actions">
               <Button asChild variant="gold" size="xl">
@@ -119,37 +133,14 @@ export function Hero() {
             </div>
           </div>
         </div>
-      </section>
-      <LightboxModel />
-    </>
+      </div>
+    </section>
   );
 }
 
 function LightboxModel() {
-  const track = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const node = track.current!;
-    let frame = 0;
-    const paint = () => {
-      frame = 0;
-      const rect = node.getBoundingClientRect();
-      const t = Math.max(0, Math.min(1, (window.innerHeight - rect.top) / rect.height));
-      node.style.setProperty("--travel", String(t));
-    };
-    const schedule = () => {
-      if (!frame) frame = requestAnimationFrame(paint);
-    };
-    paint();
-    window.addEventListener("scroll", schedule, { passive: true });
-    window.addEventListener("resize", schedule);
-    return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", schedule);
-      window.removeEventListener("resize", schedule);
-    };
-  }, []);
   return (
-    <div className="model-track" ref={track}>
+    <div className="model-track" aria-hidden="true">
       <svg width="0" height="0" className="absolute" aria-hidden="true">
         <filter id="emit" colorInterpolationFilters="sRGB">
           <feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  .3 .6 .1 0 0" />
@@ -170,9 +161,6 @@ function LightboxModel() {
           <div className="edge lower" />
           <div className="plate rear" />
         </div>
-        <a href="#signage">
-          Explore signage design <ArrowUpRight size={17} />
-        </a>
       </div>
     </div>
   );
