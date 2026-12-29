@@ -2,6 +2,7 @@ import { Lightbulb, Ruler, Users } from "lucide-react";
 
 import { aboutHighlights, aboutImage } from "@/lib/site-content";
 import { Reveal, SectionHeading } from "./reveal";
+import { ProjectMedia } from "./project-media";
 
 const icons = [Lightbulb, Ruler, Users];
 
@@ -54,13 +55,10 @@ export function About() {
               aria-hidden="true"
               className="absolute -bottom-4 -right-4 left-10 top-10 border border-gold sm:-bottom-6 sm:-right-6"
             />
-            <img
+            <ProjectMedia
               src={aboutImage}
               alt="Designer's desk with technical drawings, a scale ruler, a compass and material samples"
-              loading="lazy"
-              width={1024}
-              height={1280}
-              className="relative aspect-[4/5] w-full object-cover"
+              className="relative aspect-[4/5] w-full"
             />
           </div>
         </Reveal>
