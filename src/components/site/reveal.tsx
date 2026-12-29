@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 
 import { cn } from "@/lib/utils";
 
-/** Fades content up once as it scrolls into view. */
+/** Content remains visible without JavaScript and when motion is reduced. */
 export function Reveal({
   children,
   className,
@@ -13,24 +13,28 @@ export function Reveal({
   delay?: number;
 }) {
   const ref = useRef<HTMLDivElement>(null);
-  const [shown, setShown] = useState(false);
+  const [state, setState] = useState<"initial" | "waiting" | "visible">("initial");
 
   useEffect(() => {
     const node = ref.current;
-    if (!node) return;
-    if (typeof IntersectionObserver === "undefined" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setShown(true);
+    if (
+      !node ||
+      typeof IntersectionObserver === "undefined" ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      node.getBoundingClientRect().top < window.innerHeight
+    )
       return;
-    }
+
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries.some((entry) => entry.isIntersecting)) {
-          setShown(true);
+          setState("visible");
           observer.disconnect();
         }
       },
-      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" },
+      { threshold: 0, rootMargin: "0px 0px -24px 0px" },
     );
+    setState("waiting");
     observer.observe(node);
     return () => observer.disconnect();
   }, []);
@@ -38,12 +42,9 @@ export function Reveal({
   return (
     <div
       ref={ref}
+      data-state={state}
       style={{ transitionDelay: `${delay}ms` }}
-      className={cn(
-        "transition-[opacity,transform] duration-700 ease-out motion-reduce:translate-y-0 motion-reduce:opacity-100 motion-reduce:transition-none",
-        shown ? "reveal-enter" : "",
-        className,
-      )}
+      className={cn("studio-reveal", className)}
     >
       {children}
     </div>

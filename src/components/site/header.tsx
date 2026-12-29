@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Menu, X } from "lucide-react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { navLinks } from "@/lib/site-content";
@@ -10,101 +10,122 @@ import { Logo } from "./brand";
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [active, setActive] = useState("#home");
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      setScrolled(window.scrollY > 24);
+      let current = "#home";
+      for (const link of navLinks) {
+        const section = document.getElementById(link.href.slice(1));
+        if (section && section.getBoundingClientRect().top <= 140) current = link.href;
+      }
+      setActive(current);
+    };
+    const onScroll = () => {
+      if (!frame) frame = window.requestAnimationFrame(update);
+    };
+    update();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
   }, []);
 
   useEffect(() => {
     if (!open) return;
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpen(false);
+      if (event.key === "Escape") {
+        setOpen(false);
+        document.getElementById("menu-toggle")?.focus();
+      }
+    };
+    const onResize = () => {
+      if (window.innerWidth >= 1024) setOpen(false);
     };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    window.addEventListener("resize", onResize);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("resize", onResize);
+    };
   }, [open]);
 
   return (
-    <header
-      className={cn(
-        "fixed inset-x-0 top-0 z-40 text-ink-foreground transition-colors duration-300",
-        scrolled || open
-          ? "border-b border-ink-foreground/10 bg-ink/95 shadow-lg backdrop-blur-md"
-          : "border-b border-ink-foreground/10 bg-ink",
-      )}
-    >
-      <div className="container-site flex h-[4.5rem] sm:h-20 items-center justify-between gap-4">
-        <a href="#home" aria-label={`${siteConfig.companyName} home`} onClick={() => setOpen(false)}>
+    <header className={cn("studio-header", scrolled && "studio-header-scrolled")}>
+      <div className="container-site studio-nav">
+        <a
+          href="#home"
+          aria-label={`${siteConfig.companyName} home`}
+          onClick={() => setOpen(false)}
+        >
           <Logo />
         </a>
-
         <nav aria-label="Main" className="hidden lg:block">
-          <ul className="flex items-center gap-6 xl:gap-8">
+          <ul className="studio-nav-links">
             {navLinks.map((link) => (
               <li key={link.href}>
-                <a
-                  href={link.href}
-                  className="relative py-2 text-sm font-medium text-ink-foreground/80 transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-px after:origin-left after:scale-x-0 after:bg-gold after:transition-transform hover:text-ink-foreground hover:after:scale-x-100"
-                >
+                <a href={link.href} aria-current={active === link.href ? "location" : undefined}>
                   {link.label}
                 </a>
               </li>
             ))}
           </ul>
         </nav>
-
         <div className="flex items-center gap-2">
-          <Button asChild variant="gold" className="hidden h-11 px-5 text-xs font-semibold uppercase tracking-[0.14em] sm:inline-flex">
+          <Button asChild variant="gold" className="studio-nav-cta hidden sm:inline-flex">
             <a href={buildWhatsAppUrl()} target="_blank" rel="noopener noreferrer">
-              Let's Talk
+              Let’s talk <ArrowUpRight />
             </a>
           </Button>
           <button
+            id="menu-toggle"
             type="button"
-            className="inline-flex size-11 items-center justify-center lg:hidden"
+            className="studio-menu-toggle lg:hidden"
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             aria-controls="mobile-menu"
             onClick={() => setOpen((value) => !value)}
           >
-            {open ? <X className="size-6" /> : <Menu className="size-6" />}
+            {open ? <X size={22} /> : <Menu size={22} />}
           </button>
         </div>
       </div>
-
       <div
         id="mobile-menu"
-        className={cn(
-          "grid overflow-hidden bg-ink transition-[grid-template-rows] duration-300 ease-out lg:hidden",
-          open ? "grid-rows-[1fr]" : "invisible grid-rows-[0fr]",
-        )}
+        className={cn("studio-mobile-menu lg:hidden", open && "is-open")}
+        inert={!open}
       >
-        <div className="min-h-0">
-          <nav aria-label="Mobile" className="container-site max-h-[calc(100dvh-5rem)] overflow-y-auto pb-8 pt-2">
+        <div className="min-h-0 overflow-hidden">
+          <nav aria-label="Mobile" className="container-site studio-mobile-links">
             <ul>
-              {navLinks.map((link) => (
-                <li key={link.href} className="border-b border-ink-foreground/10">
+              {navLinks.map((link, index) => (
+                <li key={link.href}>
                   <a
                     href={link.href}
                     onClick={() => setOpen(false)}
-                    className="block py-3 text-base font-medium text-ink-foreground/90 transition-colors hover:text-gold"
+                    aria-current={active === link.href ? "location" : undefined}
                   >
+                    <span>0{index + 1}</span>
                     {link.label}
+                    <ArrowUpRight size={16} />
                   </a>
                 </li>
               ))}
             </ul>
-            <Button asChild variant="gold" size="cta" className="mt-6 w-full">
+            <Button asChild variant="gold" size="cta" className="mt-5 w-full">
               <a
                 href={buildWhatsAppUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setOpen(false)}
               >
-                Let's Talk
+                Let’s talk <ArrowUpRight />
               </a>
             </Button>
           </nav>
