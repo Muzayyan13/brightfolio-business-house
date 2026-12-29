@@ -24,10 +24,7 @@ function Deliverables({ items, className }: { items: string[]; className?: strin
 
 function ServiceCard({ service, onOpen }: { service: Service; onOpen: () => void }) {
   return (
-    <article
-      onClick={onOpen}
-      className="group flex h-full cursor-pointer flex-col border border-border bg-card transition-[border-color,box-shadow] duration-300 hover:border-foreground/40 hover:shadow-[0_24px_48px_-28px_var(--foreground)]"
-    >
+    <article className="group flex h-full flex-col border border-border bg-card transition-[border-color,box-shadow] duration-300 hover:border-foreground/40 hover:shadow-[0_24px_48px_-28px_var(--foreground)]">
       <div className="relative aspect-[4/3] overflow-hidden bg-surface">
         <img
           src={service.image}
@@ -70,10 +67,14 @@ function ServiceCard({ service, onOpen }: { service: Service; onOpen: () => void
               Enquire Now
             </a>
           </Button>
-          <span className="inline-flex items-center gap-1 text-sm font-medium text-foreground/70 transition-colors group-hover:text-foreground">
-            Details
-            <ArrowUpRight className="size-4" aria-hidden="true" />
-          </span>
+          <button
+            type="button"
+            onClick={onOpen}
+            className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-primary transition-colors hover:text-gold-deep"
+            aria-label={`View details: ${service.title}`}
+          >
+            Details <ArrowUpRight className="size-4" aria-hidden="true" />
+          </button>
         </div>
       </div>
     </article>
