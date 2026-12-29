@@ -79,7 +79,7 @@
   --color-surface: var(--surface);
   --color-whatsapp: var(--whatsapp);
   --color-whatsapp-deep: var(--whatsapp-deep);
-  --font-display: "Instrument Serif", "Times New Roman", serif;
+  --font-display: "Manrope", system-ui, sans-serif;
   --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
 }
 
@@ -214,19 +214,64 @@
 }
 
 .studio-logo {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  color: #eefaff;
-  font-family: var(--font-sans);
-  font-size: 1.65rem;
-  font-weight: 800;
-  letter-spacing: -0.065em;
+  display: block;
+  width: auto;
+  height: 3.45rem;
+  filter: url(#brand-tone);
 }
-.studio-logo-mark {
-  width: 2.4rem;
-  height: 2.4rem;
-  color: var(--studio-cyan);
+footer .studio-logo {
+  height: 4.6rem;
+}
+.skip-link {
+  position: fixed;
+  top: -6rem;
+  left: 1rem;
+  background: var(--primary);
+  color: var(--background);
+  padding: 1rem;
+  z-index: 100;
+}
+.skip-link:focus {
+  top: 1rem;
+}
+html {
+  scroll-padding-top: 5.5rem;
+}
+#services li[id]:target article {
+  border-color: var(--primary);
+}
+#portfolio button[aria-pressed] {
+  border-radius: 999px;
+}
+#portfolio button[aria-pressed="true"] {
+  background: var(--primary);
+  color: var(--background);
+  border-color: var(--primary);
+}
+#portfolio button.group {
+  container-type: inline-size;
+}
+#why-us ul {
+  gap: 1rem;
+  border: 0;
+}
+#why-us li {
+  border: 1px solid var(--border);
+}
+.cinema-controls {
+  padding-right: 4.5rem;
+}
+@media (max-width: 640px) {
+  .cinema-controls {
+    padding-right: 0;
+    padding-bottom: 3rem;
+  }
+  .studio-logo {
+    height: 2.95rem;
+  }
+  .cinema-copy h1 {
+    overflow-wrap: anywhere;
+  }
 }
 .studio-header {
   position: fixed;
@@ -486,68 +531,30 @@
   height: 100%;
   object-fit: cover;
 }
-.project-light,
-.project-reflection {
+.project-media canvas {
   position: absolute;
   inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
   pointer-events: none;
+  opacity: 1;
+  transition: opacity 0.55s ease-out;
+}
+:is(article, button.group, .project-media, .bg-ink-raised):is(:hover, :focus-within, :active)
+  .project-media-layer
+  canvas {
   opacity: 0;
-  transition: opacity 0.65s var(--studio-ease);
-}
-.project-light {
-  mix-blend-mode: screen;
-  background: radial-gradient(ellipse at 55% 30%, rgb(255 219 156 / 42%), transparent 54%);
-}
-.project-reflection {
-  background: linear-gradient(115deg, transparent 30%, rgb(226 243 255 / 15%) 47%, transparent 64%);
-  transform: translateX(-100%);
-  transition:
-    transform 0.9s var(--studio-ease),
-    opacity 0.5s;
-}
-.project-media[data-kind="signage"] .project-light {
-  background:
-    radial-gradient(ellipse at 32% 37%, rgb(255 190 95 / 65%), transparent 28%),
-    radial-gradient(ellipse at 72% 26%, rgb(255 211 139 / 55%), transparent 29%);
-}
-.project-media[data-kind="exhibition"] .project-light {
-  background: radial-gradient(ellipse at 48% 48%, rgb(255 217 159 / 55%), transparent 52%);
-}
-.project-media[data-kind="wood"] .project-light {
-  background: radial-gradient(ellipse at 72% 20%, rgb(255 225 177 / 45%), transparent 58%);
-}
-.project-media[data-kind="display"] .project-light {
-  background: radial-gradient(ellipse at 45% 15%, rgb(255 231 190 / 55%), transparent 48%);
-}
-.project-media[data-kind="digital"] .project-light {
-  background: radial-gradient(ellipse at 55% 40%, rgb(91 204 255 / 48%), transparent 58%);
 }
 #portfolio button.group > span {
   pointer-events: none;
 }
+@media (hover: none) {
+  .project-media canvas {
+    opacity: 0.45;
+  }
+}
 @media (prefers-reduced-motion: no-preference) {
-  article:hover .project-media-layer,
-  article:focus-within .project-media-layer,
-  button.group:hover .project-media-layer,
-  button.group:focus-visible .project-media-layer,
-  .project-media:hover .project-media-layer {
-    transform: scale(1.055) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
-    filter: brightness(1.08);
-  }
-  article:hover .project-light,
-  article:focus-within .project-light,
-  button.group:hover .project-light,
-  button.group:focus-visible .project-light,
-  .project-media:hover .project-light {
-    opacity: 1;
-  }
-  article:hover .project-reflection,
-  button.group:hover .project-reflection,
-  button.group:focus-visible .project-reflection,
-  .project-media:hover .project-reflection {
-    opacity: 1;
-    transform: translateX(100%);
-  }
   .studio-reveal {
     transition:
       opacity 0.7s var(--studio-ease),
@@ -660,18 +667,24 @@ footer .studio-logo {
   }
 }
 
-/* Let the existing illuminated surfaces brighten as a card is inspected. */
-.project-media[data-kind="signage"] .project-media-layer {
-  filter: brightness(0.8) saturate(0.85);
-}
-@media (hover: hover) {
-  article:hover .project-media[data-kind="signage"] .project-media-layer,
-  button.group:hover .project-media[data-kind="signage"] .project-media-layer,
-  .project-media[data-kind="signage"]:hover .project-media-layer {
-    filter: brightness(1.12) saturate(1.08);
+@media (prefers-reduced-motion: no-preference) {
+  .cinema-frame.is-active {
+    animation: scene-in 0.5s ease-out;
   }
-}
-article:focus-within .project-media[data-kind="signage"] .project-media-layer,
-button.group:focus-visible .project-media[data-kind="signage"] .project-media-layer {
-  filter: brightness(1.12) saturate(1.08);
+  @keyframes scene-in {
+    from {
+      opacity: 0.4;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  #portfolio button.group:hover svg,
+  #why-us li:hover svg {
+    transform: scale(1.12);
+  }
+  #portfolio button.group svg,
+  #why-us li svg {
+    transition: transform 0.3s;
+  }
 }
