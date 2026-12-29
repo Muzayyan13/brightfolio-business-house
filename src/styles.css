@@ -675,12 +675,11 @@ footer .studio-logo {
 
 .hero-runway {
   --dolly: 0;
-  padding-bottom: 65svh;
+  padding: 0;
   background: var(--background);
 }
-.cinema-hero {
-  position: sticky;
-  top: 0;
+main > #about {
+  padding-top: clamp(2.5rem, 5vw, 5rem);
 }
 .cinema-content {
   position: relative;
@@ -808,9 +807,6 @@ footer .studio-logo {
   }
 }
 @media (max-width: 850px) {
-  .hero-runway {
-    padding-bottom: 44svh;
-  }
   .cinema-content {
     padding-top: calc(5rem + min(39vw, 14rem));
     gap: 1.5rem;
@@ -906,21 +902,11 @@ footer .studio-logo {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .hero-runway {
-    padding-bottom: 0;
-  }
   .model-track {
     --travel: 0.85;
   }
 }
-@media (max-height: 680px) {
-  .hero-runway {
-    padding-bottom: 0;
-  }
-  .cinema-hero {
-    position: relative;
-  }
-}
+
 @media (max-width: 850px) {
   .cinema-copy h1 {
     letter-spacing: -0.045em;
